@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G &amp; H Tema Galerisi — balyiyen</title>
+<style>
+  :root{--line:#d1d9e0;--subtle:#f6f8fa;--muted:#59636e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
+       color:#1f2328;background:#eef1f4;font-size:16px;line-height:1.5}
+  .bar{position:sticky;top:0;z-index:20;background:#1b2430;color:#fff;padding:9px 16px;
+       display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .bar b{font-size:14px;white-space:nowrap}
+  .bar .hint{font-size:12px;color:#9aa4af}
+  .tabs{display:flex;gap:7px;margin-left:auto;max-width:100%}
+  @media(max-width:1100px){.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}}
+  .tabs button{border:1px solid #57606a;background:#2c3541;color:#e6edf3;font:inherit;font-size:12.5px;
+       padding:6px 11px;border-radius:7px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+  .tabs button[aria-selected="true"]{background:#fff;color:#1b2430;border-color:#fff;font-weight:600}
+  .wrap{max-width:1012px;margin:20px auto 64px;padding:0 16px}
+  .card{background:#fff;border:1px solid #d1d9e0;border-radius:10px;padding:32px 40px 40px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+       color:#57606a;background:#f6f8fa;border:1px solid #d1d9e0;border-radius:20px;padding:3px 10px;margin-bottom:16px}
+
+  /* ---------- theme shell ---------- */
+  .theme{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0}
+  .theme .band{height:10px;background:var(--band,transparent)}
+  .theme .hero{background-color:var(--heroBg,transparent);background-size:var(--patSize,72px 72px);
+       padding:36px 30px 30px;text-align:center}
+  .theme .orn{color:var(--accent2);letter-spacing:10px;font-size:14px;margin-bottom:10px;opacity:.95}
+  .theme h1{font-family:var(--head);color:var(--accent);font-size:2.3em;line-height:1.1;
+       letter-spacing:var(--tracking,0);margin:0 0 8px}
+  .theme .tagline{margin:0 auto 16px;max-width:46em;font-size:15px;color:var(--fg);opacity:.8}
+  .theme .badges img{height:20px;margin:2px 3px;vertical-align:middle}
+  .theme .body{padding:4px 30px 30px}
+  .theme > .tag{margin:14px 18px 0}
+  .theme h2{font-family:var(--head);color:var(--accent);font-size:1.22em;margin:28px 0 10px;
+       display:flex;align-items:center;gap:10px}
+  .theme h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .theme p{margin:0 0 14px}
+  .theme a{color:var(--accent);text-decoration:none}
+  .theme a:hover{text-decoration:underline}
+  .theme code{background:var(--code);padding:.2em .4em;border-radius:5px;font-size:85%;
+       font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .theme .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.theme .grid2{grid-template-columns:1fr}}
+  .theme .feat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .theme .feat b{display:block;margin-bottom:3px;font-family:var(--head);color:var(--accent)}
+  .theme .feat span{font-size:13.5px;opacity:.8}
+  .theme .callout{background:var(--soft);border-left:4px solid var(--accent2);border-radius:6px;
+       padding:12px 16px;font-size:14px}
+  .theme ol,.theme ul{margin:0 0 14px;padding-left:1.4em}
+  .theme li{margin:3px 0}
+  .theme .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .theme .chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+  .theme .sign{display:flex;align-items:center;gap:13px;background:var(--soft);border:1px solid var(--line);
+       border-radius:12px;padding:15px 17px;margin-top:26px}
+  .theme .ava{width:42px;height:42px;border-radius:50%;background:var(--ava);color:#fff;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:0 0 auto}
+  .theme .sign small{display:block;font-size:12px;opacity:.68;margin-top:2px}
+
+  /* ---------- per theme ---------- */
+  .theme[data-theme=g1] .band{background:linear-gradient(90deg,#1b4b7a 0 22%,#2b9e94 22% 44%,#b3402f 44% 52%,#1b4b7a 52% 74%,#2b9e94 74% 88%,#b3402f 88% 100%)}
+  .theme[data-theme=g1] .orn{color:#b3402f}
+
+  .theme[data-theme=g2]{box-shadow:inset 0 0 0 2px rgba(212,175,90,.28)}
+  .theme[data-theme=g2] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='1.5' fill='%23d4af5a' fill-opacity='.38'/%3E%3C/svg%3E")}
+  .theme[data-theme=g2] .sign{border-color:rgba(212,175,90,.35)}
+
+  .theme[data-theme=g3] .hero{background-image:
+      radial-gradient(at 18% 28%, #e8cbc2 0%, rgba(232,203,194,0) 46%),
+      radial-gradient(at 74% 18%, #bcd7cf 0%, rgba(188,215,207,0) 52%),
+      radial-gradient(at 56% 78%, #ded2b4 0%, rgba(222,210,180,0) 58%),
+      linear-gradient(125deg,#fdf8f3,#f6ece3)}
+  .theme[data-theme=g3] h1{font-style:italic}
+
+  .theme[data-theme=g4] .band{height:12px;background:repeating-linear-gradient(135deg,#a4442f 0 13px,#c98a2e 13px 26px,#3e2a1e 26px 32px)}
+  .theme[data-theme=g4] h1{text-transform:uppercase;letter-spacing:.06em;font-size:2.05em}
+  .theme[data-theme=g4] h2{text-transform:uppercase;letter-spacing:.08em;font-size:1.05em}
+
+  .theme[data-theme=g5]{outline:1px solid var(--accent2);outline-offset:-9px;border-radius:3px}
+  .theme[data-theme=g5] .hero{padding-top:52px;padding-bottom:34px}
+  .theme[data-theme=g5] h1{letter-spacing:.14em;text-transform:uppercase;font-size:1.7em}
+  .theme[data-theme=g5] h2{justify-content:center}
+  .theme[data-theme=g5] h2::after{display:none}
+  .theme[data-theme=g5] .feat{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:12px 2px}
+  .theme[data-theme=g5] .sign{background:transparent}
+
+  .theme[data-theme=h1] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-opacity='.38' stroke-width='1.2'%3E%3Cpath d='M36 6 L66 36 L36 66 L6 36 Z'/%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E")}
+
+  .theme[data-theme=h2] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.17'%3E%3Crect x='10' y='10' width='28' height='28'/%3E%3Crect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E")}
+  .theme[data-theme=h2] h1{letter-spacing:.02em}
+
+  .theme[data-theme=h3] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23e8c26a' fill-opacity='.30'%3E%3Ccircle cx='16' cy='18' r='1.3'/%3E%3Ccircle cx='48' cy='34' r='1.1'/%3E%3Ccircle cx='30' cy='52' r='1.4'/%3E%3C/g%3E%3C/svg%3E")}
+
+  .theme[data-theme=h4] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38'%3E%3Cg stroke='%231f4e79' stroke-opacity='.17' fill='none'%3E%3Cpath d='M0 19 L19 0 L38 19 L19 38 Z'/%3E%3Cpath d='M19 0 V38 M0 19 H38'/%3E%3C/g%3E%3C/svg%3E")}
+
+  .theme[data-theme=h5] .hero{position:relative;overflow:hidden;padding-top:64px;padding-bottom:40px}
+  .theme[data-theme=h5] .hero::before{content:"";position:absolute;left:50%;top:16px;width:230px;height:230px;
+       transform:translateX(-50%);border:2px solid var(--accent2);border-bottom:0;
+       border-radius:50% 50% 0 0/78% 78% 0 0;opacity:.35}
+  .theme[data-theme=h5] h1{letter-spacing:.16em;text-transform:uppercase;font-size:1.6em}
+
+  /* ---------- I ailesi: klasik ---------- */
+  .theme .art{color:var(--accent2);margin:0 auto 10px;max-width:340px}
+  .theme .art svg{width:100%;height:auto;display:block}
+
+  .theme[data-theme=i1]{border-radius:4px;box-shadow:inset 0 0 0 1px #c9ad6a, inset 0 0 0 7px #fdf9f0, inset 0 0 0 8px #dcc9a2}
+  .theme[data-theme=i1] h1{letter-spacing:.06em}
+  .theme[data-theme=i1] h2{justify-content:center}
+  .theme[data-theme=i1] h2::after{display:none}
+
+  .theme[data-theme=i2] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%2317477e' stroke-opacity='.13'%3E%3Ccircle cx='22' cy='22' r='3'/%3E%3Cpath d='M22 8 q5 7 0 11 q-5 -4 0 -11'/%3E%3Cpath d='M36 22 q-7 5 -11 0 q4 -5 11 0'/%3E%3Cpath d='M22 36 q-5 -7 0 -11 q5 4 0 11'/%3E%3Cpath d='M8 22 q7 -5 11 0 q-4 5 -11 0'/%3E%3C/g%3E%3C/svg%3E");border-bottom:4px double var(--accent)}
+  .theme[data-theme=i2] .orn{color:var(--accent2);letter-spacing:12px}
+  .theme[data-theme=i2] .feat{border-color:#c9b48c}
+
+  .theme[data-theme=i3] .hero{background:linear-gradient(180deg,#08152b 0%,#122a40 60%,#1c3b50 100%);border-bottom:3px solid var(--accent2);padding-bottom:22px}
+  .theme[data-theme=i3] .hero h1{color:#f0d9a7}
+  .theme[data-theme=i3] .hero .tagline{color:#cfd8e0}
+  .theme[data-theme=i3] .art{color:#dfe6ec;max-width:420px}
+  .theme[data-theme=i3] .orn{display:none}
+
+  .theme[data-theme=i4]{border-radius:2px;box-shadow:inset 0 0 0 1px #c9ad6a, inset 0 0 0 7px #fbf6e9, inset 0 0 0 8px #d8c49a}
+  .theme[data-theme=i4] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1.1' fill='%238b6b2f' fill-opacity='.18'/%3E%3C/svg%3E")}
+  .theme[data-theme=i4] h2{justify-content:center}
+  .theme[data-theme=i4] h2::after{display:none}
+  .theme[data-theme=i4] .sign{background:transparent}
+
+  .theme[data-theme=i5]{border-radius:0;border:3px double var(--accent2)}
+  .theme[data-theme=i5] .hero{padding-top:24px}
+  .theme[data-theme=i5] h1{letter-spacing:.12em;text-transform:uppercase;font-size:1.5em}
+  .theme[data-theme=i5] .feat{border-radius:0;border-left:3px solid var(--accent2)}
+  .theme[data-theme=i5] .art{max-width:170px;margin-bottom:2px}
+
+  /* ---------- overview ---------- */
+  .ovgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:4px}
+  @media(max-width:900px){.ovgrid{grid-template-columns:1fr}}
+  .minibox{border:1px solid #d1d9e0;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;
+       transition:box-shadow .15s,border-color .15s}
+  .minibox:hover{box-shadow:0 6px 20px rgba(0,0,0,.14);border-color:#8b949e}
+  .minicap{font-size:12px;font-weight:600;padding:9px 12px;background:#f6f8fa;border-bottom:1px solid #d1d9e0;
+       display:flex;justify-content:space-between;gap:8px}
+  .minicap span{color:#6e7781;font-weight:500}
+  .miniframe{height:430px;overflow:hidden;position:relative;background:#fff}
+  .miniframe > section.card{border:0;border-radius:0;padding:24px 30px;width:1012px;
+       transform:scale(.42);transform-origin:top left}
+  .hidden{display:none}
+
+  /* ---------- mobil ---------- */
+  @media(max-width:760px){
+    .bar{padding:8px 10px;gap:8px}
+    .bar .hint{display:none}
+    .wrap{margin:12px auto 40px;padding:0 8px}
+    .card{padding:16px 12px 24px}
+    .theme .hero{padding:28px 18px 24px}
+    .theme .body{padding:2px 18px 24px}
+    .theme h1{font-size:1.7em}
+    .theme[data-theme=g4] h1,.theme[data-theme=g5] h1,.theme[data-theme=h5] h1{font-size:1.35em}
+    .theme .sign{padding:12px 13px}
+    .theme .ava{width:36px;height:36px;font-size:15px}
+    .miniframe{height:300px}
+    .miniframe > section.card{transform:scale(.30);padding:20px 24px}
+    .tabs button{font-size:12px;padding:6px 9px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <b>🧵 G &amp; H Tema Galerisi</b>
+  <span class="hint">10 model · baski-duzenleyici içeriğiyle · GitHub'a gönderilmedi</span>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div>
+
+<div class="wrap" id="wrap"></div>
+
+<script>
+const C = {
+  name: "Baskı Düzenleyici",
+  tagline: "PDF, JPG ve PNG dosyalarını kağıt üzerinde istediğin yere yerleştir — PDF indir veya doğrudan yazdır.",
+  desc: "Dosyayı kağıda mm hassasiyetle yerleştirir; karmaşık kargo etiketlerini bozmadan basar.",
+  feats: [
+    ["🎯 Hassas konum", "Sürükle-bırak veya mm cinsinden koordinat girişi."],
+    ["🖨️ Kaydetmeden yazdır", "PDF üretmeden doğrudan yazıcıya gönder."],
+    ["🗂️ Çoklu dosya", "Her dosya ayrı sayfa ya da hepsi tek sayfada."],
+    ["📐 Kağıt çeşitleri", "A4–A6, Letter, Legal, etiket ve özel mm."]
+  ],
+  steps: ["Dosyaları seç veya sürükle-bırak", "Kağıt boyutu, konum, ölçek ve döndürme ayarla", "<b>💾 PDF indir</b> veya <b>🖨️ Yazdır</b>"],
+  chips: ["🗂️ PDF · JPG · PNG · WebP", "📐 A4–A6 · Letter · Legal · etiket", "↩️ 0/90/180/270°", "🌍 TR / EN", "🖱️ Sürükle-bırak"]
+};
+
+/* ---- klasik çizimler (dekoratif, metin içermez) ---- */
+const ART = {
+  tugra: `<svg viewBox="0 0 300 118" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M64 20 v68 q0 12 12 12 h30"/>
+    <path d="M96 18 v70 q0 8 8 8 h18"/>
+    <path d="M126 24 v64 q0 10 10 10 h24"/>
+    <path d="M156 16 v60 q0 13 13 13 h42 q9 0 9-9 v-16"/>
+    <path d="M202 22 q15 10 15 26 q0 14-15 19"/>
+    <path d="M42 96 q-18-6-18-24 q0-17 18-21 q13-3 22 6"/>
+    <path d="M50 110 h92"/>
+    <path d="M176 110 q24 0 32-13 q7-12 24-12"/>
+    <circle cx="232" cy="20" r="3.4" fill="currentColor" stroke="none"/>
+  </svg>`,
+  lale: `<svg viewBox="0 0 300 96" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+    <g transform="translate(70 12) scale(1.15)">
+      <path d="M0 6 c-13 0-21-10-21-23 c8 2 13 8 15 13 c-3-9 0-17 6-23 c6 6 9 14 6 23 c2-5 7-11 15-13 c0 13-8 23-21 23 z"/>
+      <path d="M0 6 v26"/><path d="M0 22 q-11-3-15-12"/><path d="M0 30 q11-3 15-12"/>
+    </g>
+    <g transform="translate(150 30) scale(.75)" opacity=".75">
+      <path d="M0 6 c-13 0-21-10-21-23 c8 2 13 8 15 13 c-3-9 0-17 6-23 c6 6 9 14 6 23 c2-5 7-11 15-13 c0 13-8 23-21 23 z"/>
+      <path d="M0 6 v26"/><path d="M0 22 q-11-3-15-12"/><path d="M0 30 q11-3 15-12"/>
+    </g>
+    <g transform="translate(230 12) scale(1.15)">
+      <path d="M0 6 c-13 0-21-10-21-23 c8 2 13 8 15 13 c-3-9 0-17 6-23 c6 6 9 14 6 23 c2-5 7-11 15-13 c0 13-8 23-21 23 z"/>
+      <path d="M0 6 v26"/><path d="M0 22 q-11-3-15-12"/><path d="M0 30 q11-3 15-12"/>
+    </g>
+  </svg>`,
+  cami: `<svg viewBox="0 0 340 118" fill="currentColor" aria-hidden="true">
+    <path d="M170 10 q30 14 30 38 h-60 q0-24 30-38 z"/>
+    <rect x="140" y="46" width="60" height="38"/>
+    <path d="M140 84 h60 v6 h-60 z" opacity=".55"/>
+    <path d="M114 34 q19 10 19 26 h-38 q0-16 19-26 z"/>
+    <rect x="104" y="58" width="30" height="26"/>
+    <path d="M226 34 q19 10 19 26 h-38 q0-16 19-26 z"/>
+    <rect x="206" y="58" width="30" height="26"/>
+    <path d="M94 30 l5 9 h-10 z"/><rect x="91.5" y="39" width="5" height="45"/>
+    <path d="M246 30 l5 9 h-10 z"/><rect x="243.5" y="39" width="5" height="45"/>
+    <rect x="58" y="84" width="224" height="6"/>
+    <path d="M166 62 q0-8 4-12 q4 4 4 12 v22 h-8 z" fill="#000" opacity=".18"/>
+  </svg>`,
+  tezhip: `<svg viewBox="0 0 320 44" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+    <path d="M8 22 H112" /><path d="M208 22 H312"/>
+    <path d="M112 22 q16-9 30-9"/><path d="M112 22 q16 9 30 9"/>
+    <path d="M208 22 q-16-9-30-9"/><path d="M208 22 q-16 9-30 9"/>
+    <circle cx="160" cy="22" r="11"/><circle cx="160" cy="22" r="6"/>
+    <circle cx="160" cy="22" r="2.2" fill="currentColor" stroke="none"/>
+    <path d="M142 22 q0-8 6-11"/><path d="M178 22 q0 8-6 11"/>
+    <circle cx="20" cy="22" r="2.4" fill="currentColor" stroke="none"/>
+    <circle cx="300" cy="22" r="2.4" fill="currentColor" stroke="none"/>
+  </svg>`,
+  kufi: `<svg viewBox="0 0 220 96" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" aria-hidden="true">
+    <path d="M14 82 V22 H56 V44 H34 V60 H56 V82 H92"/>
+    <path d="M206 14 V74 H164 V52 H186 V36 H164 V14 H128"/>
+    <path d="M92 30 H128 V66 H92 Z" opacity=".55"/>
+  </svg>`
+};
+
+const THEMES = [
+  { id:"g1", family:"G", label:"G1 · İznik klasik",
+    vars:{bg:"#fbf8f1", fg:"#231f18", line:"#e4d8c0", accent:"#1b4b7a", accent2:"#2b9e94",
+          soft:"#f5efe2", card:"#ffffff", heroBg:"transparent", head:"Georgia,'Times New Roman',serif",
+          code:"#efe7d6", ava:"linear-gradient(135deg,#1b4b7a,#2b9e94)"},
+    orn:"❖ ✦ ❖", band:true, note:"Desen: İznik çinisi esintisi (dekoratif)" },
+
+  { id:"g2", family:"G", label:"G2 · Tezhip gece",
+    vars:{bg:"#0f1b33", fg:"#f2e8cf", line:"rgba(212,175,90,.32)", accent:"#d8b160", accent2:"#d4af5a",
+          soft:"rgba(255,255,255,.055)", card:"rgba(255,255,255,.04)", heroBg:"#0b1427",
+          head:"Georgia,'Times New Roman',serif", code:"rgba(255,255,255,.09)",
+          ava:"linear-gradient(135deg,#d4af5a,#8a6d3b)"},
+    orn:"❦ ✦ ❦", note:"Tezhip esintisi · gece paleti" },
+
+  { id:"g3", family:"G", label:"G3 · Ebru",
+    vars:{bg:"#fdf8f3", fg:"#3a2f2a", line:"#ecdfd4", accent:"#8a4f63", accent2:"#3f7d7a",
+          soft:"#f5ebe4", card:"#fffdfb", heroBg:"transparent", head:"Georgia,'Times New Roman',serif",
+          code:"#f0e4dc", ava:"linear-gradient(135deg,#8a4f63,#3f7d7a)"},
+    orn:"❀ 〜 ❀", note:"Ebru esintisi · yumuşak geçişler" },
+
+  { id:"g4", family:"G", label:"G4 · Kilim",
+    vars:{bg:"#f7efe2", fg:"#3a2416", line:"#e3cba9", accent:"#a4442f", accent2:"#c98a2e",
+          soft:"#f2e3cc", card:"#fffdf7", heroBg:"transparent",
+          head:"'Segoe UI',system-ui,sans-serif", code:"#efe1c9",
+          ava:"linear-gradient(135deg,#a4442f,#c98a2e), #a4442f", tracking:".02em"},
+    orn:"▚ ▞ ▚", band:true, note:"Anadolu kilim motifleri" },
+
+  { id:"g5", family:"G", label:"G5 · Hat levhası",
+    vars:{bg:"#faf7ef", fg:"#262421", line:"#cbb98f", accent:"#4a4335", accent2:"#8a6d3b",
+          soft:"#f3eee1", card:"transparent", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#efe9da",
+          ava:"linear-gradient(135deg,#8a6d3b,#4a4335)"},
+    orn:"✻", note:"Levha/hat çerçevesi · sade" },
+
+  { id:"h1", family:"H", label:"H1 · Zümrüt yıldız",
+    vars:{bg:"#ffffff", fg:"#1e2420", line:"#e7e0cf", accent:"#0d3b2e", accent2:"#c8a24a",
+          soft:"#f8f6ef", card:"#ffffff", heroBg:"#0d3b2e",
+          head:"Georgia,'Times New Roman',serif", code:"#f1eee3",
+          ava:"linear-gradient(135deg,#0d3b2e,#c8a24a)"},
+    orn:"", note:"Sekiz köşeli yıldız deseni" },
+
+  { id:"h2", family:"H", label:"H2 · Zellige",
+    vars:{bg:"#fdfdfb", fg:"#14312f", line:"#d9e6e2", accent:"#0f6b6b", accent2:"#c8a24a",
+          soft:"#eef6f4", card:"#ffffff", heroBg:"#0f6b6b",
+          head:"'Segoe UI',system-ui,sans-serif", code:"#e8f2ef",
+          ava:"linear-gradient(135deg,#0f6b6b,#c8a24a)"},
+    orn:"◈ ◈ ◈", note:"Fas zellige çinisi esintisi" },
+
+  { id:"h3", family:"H", label:"H3 · Gece yarısı",
+    vars:{bg:"#0a1024", fg:"#e8ecf7", line:"rgba(200,162,74,.26)", accent:"#e8c26a", accent2:"#6ea8d8",
+          soft:"rgba(255,255,255,.05)", card:"rgba(255,255,255,.04)", heroBg:"#070c1c",
+          head:"Georgia,'Times New Roman',serif", code:"rgba(255,255,255,.08)",
+          ava:"linear-gradient(135deg,#e8c26a,#6ea8d8)"},
+    orn:"☾ ✦ ☾", note:"Gece paleti · yıldız ve hilal" },
+
+  { id:"h4", family:"H", label:"H4 · Mashrabiya",
+    vars:{bg:"#f6efdd", fg:"#2b2a24", line:"#e0d3b6", accent:"#1f4e79", accent2:"#b06a3b",
+          soft:"#efe5cd", card:"#fffdf6", heroBg:"#f3ead4",
+          head:"Georgia,'Times New Roman',serif", code:"#ece0c8",
+          ava:"linear-gradient(135deg,#1f4e79,#b06a3b)"},
+    orn:"▦ ✦ ▦", note:"Mashrabiya kafes deseni" },
+
+  { id:"h5", family:"H", label:"H5 · Sade kubbe",
+    vars:{bg:"#ffffff", fg:"#22302b", line:"#e3e8e4", accent:"#1f5c45", accent2:"#8fb3a3",
+          soft:"#f2f7f4", card:"#ffffff", heroBg:"#ffffff",
+          head:"'Segoe UI',system-ui,sans-serif", code:"#eef4f0",
+          ava:"linear-gradient(135deg,#1f5c45,#8fb3a3)"},
+    orn:"", note:"Kubbe kemeri · çizgi minimal" },
+
+  { id:"i1", family:"I", label:"I1 · Tuğra",
+    vars:{bg:"#fdfaf2", fg:"#2a2419", line:"#ddcfae", accent:"#1d3f6e", accent2:"#b08a3e",
+          soft:"#f6efdd", card:"#fffdf6", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#f0e8d4",
+          ava:"linear-gradient(135deg,#1d3f6e,#b08a3e)"},
+    art:ART.tugra, orn:"", note:"Tuğra esintisi · altın çerçeve" },
+
+  { id:"i2", family:"I", label:"I2 · Lale",
+    vars:{bg:"#fffdf7", fg:"#23303c", line:"#cfdae4", accent:"#17477e", accent2:"#b3452f",
+          soft:"#f4f7fa", card:"#ffffff", heroBg:"#fffdf7",
+          head:"Georgia,'Times New Roman',serif", code:"#eef3f8",
+          ava:"linear-gradient(135deg,#17477e,#b3452f)"},
+    art:ART.lale, orn:"", note:"Lale motifi · klasik çini" },
+
+  { id:"i3", family:"I", label:"I3 · Cami silüeti",
+    vars:{bg:"#fbfaf6", fg:"#1d2530", line:"#d8d2c4", accent:"#16324f", accent2:"#c8a24a",
+          soft:"#f2f0e8", card:"#ffffff", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#efece1",
+          ava:"linear-gradient(135deg,#16324f,#c8a24a)"},
+    art:ART.cami, orn:"", note:"Cami silüeti · gece manzarası" },
+
+  { id:"i4", family:"I", label:"I4 · Tezhip sayfa",
+    vars:{bg:"#fdf9ef", fg:"#2b2418", line:"#d9c69c", accent:"#6b4f1d", accent2:"#b08a3e",
+          soft:"#f6eeda", card:"#fffdf6", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#f2e9d3",
+          ava:"linear-gradient(135deg,#6b4f1d,#b08a3e)"},
+    art:ART.tezhip, orn:"", note:"Tezhip sayfa · altın varak" },
+
+  { id:"i5", family:"I", label:"I5 · Kufi levha",
+    vars:{bg:"#fffef9", fg:"#20242a", line:"#cfc6b0", accent:"#2a2f36", accent2:"#96742e",
+          soft:"#f5f1e6", card:"#ffffff", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#f1ece0",
+          ava:"linear-gradient(135deg,#2a2f36,#96742e)"},
+    art:ART.kufi, orn:"", note:"Kufi levha · geometrik hat" }
+];
+
+const ns = "http://www.w3.org/2000/svg";
+function styleOf(t){
+  return Object.entries(t.vars).map(([k,v]) => `--${k}:${v}`).join(';');
+}
+function badges(t){
+  const a = t.vars.accent.replace('#',''), b = t.vars.accent2.replace('#','');
+  return [
+    `<img alt="" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat-square">`,
+    `<img alt="" src="https://img.shields.io/badge/kurulum-gerekmez-${b}?style=flat-square">`,
+    `<img alt="" src="https://img.shields.io/badge/lisans-MIT-${a}?style=flat-square">`,
+    `<img alt="" src="https://img.shields.io/badge/telegram-%40yeb__dbm-${a}?logo=telegram&logoColor=white&style=flat-square">`
+  ].join('');
+}
+
+function sectionHTML(t){
+  return `
+<section class="card theme hidden" id="v-${t.id}" data-theme="${t.id}" style="${styleOf(t)}">
+  ${t.band ? '<div class="band"></div>' : ''}
+  <div class="tag">${t.label}</div>
+  <div class="hero">
+    ${t.art ? `<div class="art">${t.art}</div>` : ''}
+    ${t.orn ? `<div class="orn">${t.orn}</div>` : ''}
+    <h1>${C.name}</h1>
+    <p class="tagline">${C.tagline}</p>
+    <div class="badges">${badges(t)}</div>
+  </div>
+  <div class="body">
+    <h2>Ne yapar?</h2>
+    <p>${C.desc}</p>
+    <div class="grid2">
+      ${C.feats.map(([h,s]) => `<div class="feat"><b>${h}</b><span>${s}</span></div>`).join('')}
+    </div>
+    <h2>Kurulum</h2>
+    <div class="callout">✅ <b>Kurulum gerekmez.</b> <code>start.bat</code> dosyasına çift tıkla; tarayıcı açılır, paketler otomatik iner.</div>
+    <h2>Kullanım</h2>
+    <ol>${C.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    <h2>Özellikler</h2>
+    <div class="chips">${C.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+    <div class="sign">
+      <div class="ava">B</div>
+      <div><b>balyiyen</b> · <a href="https://t.me/yeb_dbm">💬 Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">🧰 Diğer araçlar</a>
+        <small>Vibecoding ile geliştirildi · ${t.note}</small></div>
+    </div>
+  </div>
+</section>`;
+}
+
+const wrap = document.getElementById('wrap');
+const tabs = document.getElementById('tabs');
+
+// build
+wrap.insertAdjacentHTML('beforeend', THEMES.map(sectionHTML).join(''));
+const allSection = document.createElement('section');
+allSection.className = 'card hidden'; allSection.id = 'v-all';
+allSection.innerHTML = '<div class="tag">Tüm modeller — küçük önizleme, dokun ve tam boy aç</div><div class="ovgrid"></div>';
+wrap.appendChild(allSection);
+
+const btnAll = document.createElement('button');
+btnAll.dataset.v = 'all'; btnAll.textContent = '★ Tümünü gör'; btnAll.setAttribute('role','tab');
+btnAll.setAttribute('aria-selected','false');
+tabs.appendChild(btnAll);
+
+THEMES.forEach(t => {
+  const b = document.createElement('button');
+  b.dataset.v = t.id; b.textContent = t.label; b.setAttribute('role','tab');
+  b.setAttribute('aria-selected', t.id === THEMES[0].id ? 'true' : 'false');
+  tabs.insertBefore(b, btnAll);
+});
+
+const views = {};
+document.querySelectorAll('section.card[id^="v-"]').forEach(el => { views[el.id.slice(2)] = el; });
+
+function buildOverview(){
+  const host = allSection.querySelector('.ovgrid');
+  if (host.dataset.ready) return;
+  THEMES.forEach(t => {
+    const el = views[t.id];
+    const box = document.createElement('div'); box.className = 'minibox';
+    const cap = document.createElement('div'); cap.className = 'minicap';
+    cap.innerHTML = `<b>${t.label}</b><span>dokun → tam boy</span>`;
+    const frame = document.createElement('div'); frame.className = 'miniframe';
+    const clone = el.cloneNode(true);
+    clone.removeAttribute('id'); clone.classList.remove('hidden');
+    clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    frame.appendChild(clone);
+    box.append(cap, frame);
+    box.addEventListener('click', () => select(t.id));
+    host.appendChild(box);
+  });
+  host.dataset.ready = '1';
+}
+
+function select(v){
+  document.querySelectorAll('.tabs button').forEach(x =>
+    x.setAttribute('aria-selected', x.dataset.v === v ? 'true' : 'false'));
+  Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== v));
+  if (v === 'all') buildOverview();
+}
+
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  select(b.dataset.v);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// start
+select(THEMES[0].id);
+</script>
+</body>
+</html>
