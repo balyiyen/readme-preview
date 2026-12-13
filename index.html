@@ -3,655 +3,338 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>README Giyinme Kabini — balyiyen</title>
+<title>G &amp; H Tema Galerisi — balyiyen</title>
 <style>
-  :root{
-    --fg:#1f2328; --muted:#59636e; --border:#d1d9e0; --bg:#ffffff;
-    --subtle:#f6f8fa; --link:#0969da; --accent:#2da44e;
-  }
+  :root{--line:#d1d9e0;--subtle:#f6f8fa;--muted:#59636e}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
-       color:var(--fg);background:#f0f2f5;font-size:16px;line-height:1.5}
-  /* ---- toolbar ---- */
-  .bar{position:sticky;top:0;z-index:20;background:#24292f;color:#fff;padding:10px 18px;
-       display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 1px 0 rgba(0,0,0,.3)}
-  .bar b{font-size:14px;font-weight:600;letter-spacing:.2px}
+       color:#1f2328;background:#eef1f4;font-size:16px;line-height:1.5}
+  .bar{position:sticky;top:0;z-index:20;background:#1b2430;color:#fff;padding:9px 16px;
+       display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .bar b{font-size:14px;white-space:nowrap}
   .bar .hint{font-size:12px;color:#9aa4af}
-  .tabs{display:flex;gap:8px;margin-left:auto}
-  .tabs button{border:1px solid #57606a;background:#32383f;color:#e6edf3;font:inherit;font-size:13px;
-       padding:6px 13px;border-radius:7px;cursor:pointer}
-  .tabs button[aria-selected="true"]{background:#fff;color:#24292f;border-color:#fff;font-weight:600}
-  .wrap{max-width:1012px;margin:22px auto 60px;padding:0 16px}
-  .card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:32px 40px 40px}
-  @media(max-width:700px){.card{padding:20px 16px}}
+  .tabs{display:flex;gap:7px;margin-left:auto;max-width:100%}
+  @media(max-width:1100px){.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}}
+  .tabs button{border:1px solid #57606a;background:#2c3541;color:#e6edf3;font:inherit;font-size:12.5px;
+       padding:6px 11px;border-radius:7px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+  .tabs button[aria-selected="true"]{background:#fff;color:#1b2430;border-color:#fff;font-weight:600}
+  .wrap{max-width:1012px;margin:20px auto 64px;padding:0 16px}
+  .card{background:#fff;border:1px solid #d1d9e0;border-radius:10px;padding:32px 40px 40px}
   .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
-       color:#57606a;background:var(--subtle);border:1px solid var(--border);border-radius:20px;padding:3px 10px;margin-bottom:18px}
-  /* ---- github-ish markdown ---- */
-  .gh h1,.gh h2,.gh h3{font-weight:600;line-height:1.25;margin:24px 0 16px}
-  .gh h1{font-size:2em;margin-top:0;padding-bottom:.3em;border-bottom:1px solid #d8dee4}
-  .gh h2{font-size:1.5em;padding-bottom:.3em;border-bottom:1px solid #d8dee4}
-  .gh h3{font-size:1.15em}
-  .gh p{margin:0 0 16px}
-  .gh a{color:var(--link);text-decoration:none}
-  .gh a:hover{text-decoration:underline}
-  .gh ul,.gh ol{margin:0 0 16px;padding-left:2em}
-  .gh li{margin:4px 0}
-  .gh code{background:rgba(175,184,193,.2);padding:.2em .4em;border-radius:6px;font-size:85%;
-       font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
-  .gh pre{background:var(--subtle);padding:16px;overflow:auto;border-radius:6px;margin:0 0 16px}
-  .gh pre code{background:none;padding:0;font-size:85%}
-  .gh hr{border:0;border-top:1px solid #d8dee4;margin:24px 0}
-  .gh table{border-collapse:collapse;margin:0 0 16px;font-size:14px}
-  .gh th,.gh td{border:1px solid #d8dee4;padding:6px 13px}
-  .gh th{background:var(--subtle);font-weight:600}
-  .badge{height:20px;vertical-align:middle;margin-right:4px}
-  .langs{font-size:13px;color:var(--muted);margin-bottom:18px}
-  .center{text-align:center}
-  /* ---- A: banner ---- */
-  .banner{background:linear-gradient(135deg,#0b3d91 0%,#1a73e8 45%,#2da44e 100%);color:#fff;
-      border-radius:12px;padding:44px 28px;text-align:center;margin-bottom:26px}
-  .banner .emoji{font-size:54px;line-height:1;display:block;margin-bottom:10px}
-  .banner h1{border:0!important;color:#fff!important;font-size:2.3em!important;margin:0 0 8px!important;padding:0!important}
-  .banner p{margin:0;opacity:.92;font-size:1.02em}
-  .shot{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:
-      repeating-linear-gradient(45deg,#f6f8fa,#f6f8fa 12px,#eef1f4 12px,#eef1f4 24px);
-      aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin:0 0 8px}
-  .shot .inner{text-align:center;color:#6e7781;font-size:14px}
-  .shot .inner span{display:block;font-size:34px;margin-bottom:6px}
-  .cap{font-size:12px;color:var(--muted);text-align:center;margin:0 0 22px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
-  .feat{border:1px solid var(--border);border-radius:10px;padding:16px 18px;background:#fff}
-  .feat b{display:block;margin-bottom:4px}
-  .feat span{font-size:14px;color:var(--muted)}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px}
-  .btn{display:inline-block;background:var(--accent);color:#fff!important;font-weight:600;font-size:14px;
-      padding:9px 16px;border-radius:8px;text-decoration:none!important}
-  .btn.alt{background:#fff;color:var(--fg)!important;border:1px solid var(--border)}
-  .callout{background:#ddf4ff;border-left:4px solid #54aeff;border-radius:6px;padding:12px 16px;margin:0 0 16px;font-size:14px}
-  .sign{display:flex;align-items:center;gap:14px;background:var(--subtle);border:1px solid var(--border);
-      border-radius:12px;padding:16px 18px;margin-top:30px}
-  .ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1a73e8,#2da44e);color:#fff;
-      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:0 0 auto}
-  .sign div small{display:block;color:var(--muted);font-size:12.5px}
-  /* ---- C: gallery ---- */
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-  .chip{background:var(--subtle);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:13px}
-  .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media(max-width:640px){.gal{grid-template-columns:1fr}}
-  .gal .shot{margin:0;aspect-ratio:4/3}
-  .galcap{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 14px}
-  .note{font-size:12.5px;color:#6e7781;margin-top:26px;text-align:center}
-  /* ---- D: terminal ---- */
-  .term{background:#0d1117;border:1px solid #30363d;border-radius:12px;padding:28px 30px;color:#c9d1d9;
-        font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:14px;line-height:1.75}
-  .term h1,.term h2{color:#e6edf3;border-color:#30363d;font-family:inherit;font-size:1.35em;letter-spacing:-.5px}
-  .term h1{border:0;font-size:1.6em}
-  .term .p{color:#7d8590}
-  .term .k{color:#7ee787}
-  .term .y{color:#e3b341}
-  .term a{color:#58a6ff}
-  .term code{background:#161b22;color:#e6edf3}
-  .term hr{border-color:#30363d}
-  .term .ascii{white-space:pre;color:#58a6ff;font-size:11px;line-height:1.15;margin:0 0 14px;overflow:auto}
-  /* ---- E: kart / künye ---- */
-  .repocard{display:flex;gap:16px;border:1px solid var(--border);border-radius:12px;padding:18px;
-      background:var(--subtle);margin:0 0 20px;align-items:center}
-  .repocard .meta{flex:1}
-  .repocard .meta h2{border:0;margin:0 0 4px;padding:0;font-size:1.25em}
-  .repocard .meta p{margin:0 0 8px;font-size:14px;color:var(--muted)}
-  .repocard .meta .r{font-size:13px;color:var(--muted)}
-  .kv{width:100%;font-size:14px}
-  .kv th{width:38%}
-  .yes{color:#1a7f37;font-weight:600}
-  .bigd{font-size:52px;line-height:1;font-weight:800;letter-spacing:-2px}
-  .bigd small{display:block;font-size:12px;font-weight:600;letter-spacing:2px;color:var(--muted);margin-top:6px}
-  /* ---- F: afiş ---- */
-  .poster{border-radius:14px;padding:40px 36px;background:#111418;color:#fff;margin:0 0 24px}
-  .poster .kicker{font-size:12px;letter-spacing:3px;color:#8b949e;text-transform:uppercase}
-  .poster h1{border:0;color:#fff;font-size:3.4em;line-height:1.02;letter-spacing:-2.5px;margin:10px 0 14px}
-  .poster p{color:#c2c8d0;max-width:34em;margin:0}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 6px}
-  @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-  .stats div{border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
-  .stats b{display:block;font-size:34px;letter-spacing:-1px;line-height:1}
-  .stats span{font-size:12px;color:var(--muted)}
-  .hidden{display:none}
-  /* ---- overview ---- */
+       color:#57606a;background:#f6f8fa;border:1px solid #d1d9e0;border-radius:20px;padding:3px 10px;margin-bottom:16px}
+
+  /* ---------- theme shell ---------- */
+  .theme{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0}
+  .theme .band{height:10px;background:var(--band,transparent)}
+  .theme .hero{background-color:var(--heroBg,transparent);background-size:var(--patSize,72px 72px);
+       padding:36px 30px 30px;text-align:center}
+  .theme .orn{color:var(--accent2);letter-spacing:10px;font-size:14px;margin-bottom:10px;opacity:.95}
+  .theme h1{font-family:var(--head);color:var(--accent);font-size:2.3em;line-height:1.1;
+       letter-spacing:var(--tracking,0);margin:0 0 8px}
+  .theme .tagline{margin:0 auto 16px;max-width:46em;font-size:15px;color:var(--fg);opacity:.8}
+  .theme .badges img{height:20px;margin:2px 3px;vertical-align:middle}
+  .theme .body{padding:4px 30px 30px}
+  .theme > .tag{margin:14px 18px 0}
+  .theme h2{font-family:var(--head);color:var(--accent);font-size:1.22em;margin:28px 0 10px;
+       display:flex;align-items:center;gap:10px}
+  .theme h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .theme p{margin:0 0 14px}
+  .theme a{color:var(--accent);text-decoration:none}
+  .theme a:hover{text-decoration:underline}
+  .theme code{background:var(--code);padding:.2em .4em;border-radius:5px;font-size:85%;
+       font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .theme .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.theme .grid2{grid-template-columns:1fr}}
+  .theme .feat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .theme .feat b{display:block;margin-bottom:3px;font-family:var(--head);color:var(--accent)}
+  .theme .feat span{font-size:13.5px;opacity:.8}
+  .theme .callout{background:var(--soft);border-left:4px solid var(--accent2);border-radius:6px;
+       padding:12px 16px;font-size:14px}
+  .theme ol,.theme ul{margin:0 0 14px;padding-left:1.4em}
+  .theme li{margin:3px 0}
+  .theme .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .theme .chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+  .theme .sign{display:flex;align-items:center;gap:13px;background:var(--soft);border:1px solid var(--line);
+       border-radius:12px;padding:15px 17px;margin-top:26px}
+  .theme .ava{width:42px;height:42px;border-radius:50%;background:var(--ava);color:#fff;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:0 0 auto}
+  .theme .sign small{display:block;font-size:12px;opacity:.68;margin-top:2px}
+
+  /* ---------- per theme ---------- */
+  .theme[data-theme=g1] .band{background:linear-gradient(90deg,#1b4b7a 0 22%,#2b9e94 22% 44%,#b3402f 44% 52%,#1b4b7a 52% 74%,#2b9e94 74% 88%,#b3402f 88% 100%)}
+  .theme[data-theme=g1] .orn{color:#b3402f}
+
+  .theme[data-theme=g2]{box-shadow:inset 0 0 0 2px rgba(212,175,90,.28)}
+  .theme[data-theme=g2] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='1.5' fill='%23d4af5a' fill-opacity='.38'/%3E%3C/svg%3E")}
+  .theme[data-theme=g2] .sign{border-color:rgba(212,175,90,.35)}
+
+  .theme[data-theme=g3] .hero{background-image:
+      radial-gradient(at 18% 28%, #e8cbc2 0%, rgba(232,203,194,0) 46%),
+      radial-gradient(at 74% 18%, #bcd7cf 0%, rgba(188,215,207,0) 52%),
+      radial-gradient(at 56% 78%, #ded2b4 0%, rgba(222,210,180,0) 58%),
+      linear-gradient(125deg,#fdf8f3,#f6ece3)}
+  .theme[data-theme=g3] h1{font-style:italic}
+
+  .theme[data-theme=g4] .band{height:12px;background:repeating-linear-gradient(135deg,#a4442f 0 13px,#c98a2e 13px 26px,#3e2a1e 26px 32px)}
+  .theme[data-theme=g4] h1{text-transform:uppercase;letter-spacing:.06em;font-size:2.05em}
+  .theme[data-theme=g4] h2{text-transform:uppercase;letter-spacing:.08em;font-size:1.05em}
+
+  .theme[data-theme=g5]{outline:1px solid var(--accent2);outline-offset:-9px;border-radius:3px}
+  .theme[data-theme=g5] .hero{padding-top:52px;padding-bottom:34px}
+  .theme[data-theme=g5] h1{letter-spacing:.14em;text-transform:uppercase;font-size:1.7em}
+  .theme[data-theme=g5] h2{justify-content:center}
+  .theme[data-theme=g5] h2::after{display:none}
+  .theme[data-theme=g5] .feat{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:12px 2px}
+  .theme[data-theme=g5] .sign{background:transparent}
+
+  .theme[data-theme=h1] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-opacity='.38' stroke-width='1.2'%3E%3Cpath d='M36 6 L66 36 L36 66 L6 36 Z'/%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E")}
+
+  .theme[data-theme=h2] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.17'%3E%3Crect x='10' y='10' width='28' height='28'/%3E%3Crect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E")}
+  .theme[data-theme=h2] h1{letter-spacing:.02em}
+
+  .theme[data-theme=h3] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23e8c26a' fill-opacity='.30'%3E%3Ccircle cx='16' cy='18' r='1.3'/%3E%3Ccircle cx='48' cy='34' r='1.1'/%3E%3Ccircle cx='30' cy='52' r='1.4'/%3E%3C/g%3E%3C/svg%3E")}
+
+  .theme[data-theme=h4] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38'%3E%3Cg stroke='%231f4e79' stroke-opacity='.17' fill='none'%3E%3Cpath d='M0 19 L19 0 L38 19 L19 38 Z'/%3E%3Cpath d='M19 0 V38 M0 19 H38'/%3E%3C/g%3E%3C/svg%3E")}
+
+  .theme[data-theme=h5] .hero{position:relative;overflow:hidden;padding-top:64px;padding-bottom:40px}
+  .theme[data-theme=h5] .hero::before{content:"";position:absolute;left:50%;top:16px;width:230px;height:230px;
+       transform:translateX(-50%);border:2px solid var(--accent2);border-bottom:0;
+       border-radius:50% 50% 0 0/78% 78% 0 0;opacity:.35}
+  .theme[data-theme=h5] h1{letter-spacing:.16em;text-transform:uppercase;font-size:1.6em}
+
+  /* ---------- overview ---------- */
   .ovgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:4px}
   @media(max-width:900px){.ovgrid{grid-template-columns:1fr}}
-  .minibox{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;
-      transition:box-shadow .15s,border-color .15s}
+  .minibox{border:1px solid #d1d9e0;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;
+       transition:box-shadow .15s,border-color .15s}
   .minibox:hover{box-shadow:0 6px 20px rgba(0,0,0,.14);border-color:#8b949e}
-  .minicap{font-size:12px;font-weight:600;padding:9px 12px;background:var(--subtle);
-      border-bottom:1px solid var(--border);color:#24292f;display:flex;justify-content:space-between;gap:8px}
+  .minicap{font-size:12px;font-weight:600;padding:9px 12px;background:#f6f8fa;border-bottom:1px solid #d1d9e0;
+       display:flex;justify-content:space-between;gap:8px}
   .minicap span{color:#6e7781;font-weight:500}
   .miniframe{height:430px;overflow:hidden;position:relative;background:#fff}
-  .miniframe > section.card{border:0;border-radius:0;padding:26px 32px;width:1012px;
-      transform:scale(.42);transform-origin:top left}
-  /* ---- mobil ---- */
+  .miniframe > section.card{border:0;border-radius:0;padding:24px 30px;width:1012px;
+       transform:scale(.42);transform-origin:top left}
+  .hidden{display:none}
+
+  /* ---------- mobil ---------- */
   @media(max-width:760px){
-    .wrap{margin:12px auto 40px;padding:0 8px}
-    .card{padding:18px 14px 26px}
     .bar{padding:8px 10px;gap:8px}
     .bar .hint{display:none}
-    .tabs{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
-    .tabs button{white-space:nowrap;flex:0 0 auto;padding:6px 10px;font-size:12px}
-    .gh h1{font-size:1.55em}
-    .banner{padding:30px 16px}
-    .banner h1{font-size:1.65em!important}
-    .banner .emoji{font-size:40px}
-    .poster{padding:28px 18px}
-    .poster h1{font-size:2.1em;letter-spacing:-1.5px}
-    .stats b{font-size:26px}
-    .iznik p,.iznik ul,.iznik ol,.iznik .callout,.iznik table,.iznik .grid2,.iznik .sign{margin-left:16px;margin-right:16px}
-    .iznik h2{padding:0 16px}
+    .wrap{margin:12px auto 40px;padding:0 8px}
+    .card{padding:16px 12px 24px}
+    .theme .hero{padding:28px 18px 24px}
+    .theme .body{padding:2px 18px 24px}
+    .theme h1{font-size:1.7em}
+    .theme[data-theme=g4] h1,.theme[data-theme=g5] h1,.theme[data-theme=h5] h1{font-size:1.35em}
+    .theme .sign{padding:12px 13px}
+    .theme .ava{width:36px;height:36px;font-size:15px}
     .miniframe{height:300px}
-    .miniframe > section.card{transform:scale(.30);padding:22px 26px}
-    .term{padding:18px 14px;font-size:12px}
-    .term .ascii{font-size:8px}
+    .miniframe > section.card{transform:scale(.30);padding:20px 24px}
+    .tabs button{font-size:12px;padding:6px 9px}
   }
-  /* ---- G: Osmanlı / İznik ---- */
-  .iznik{background:#fbf8f1;border:1px solid #e4d8c0;border-radius:14px;padding:0 0 26px;color:#231f18;overflow:hidden}
-  .iz-band{height:10px;background:linear-gradient(90deg,#1b4b7a 0 22%,#2b9e94 22% 44%,#b3402f 44% 52%,#1b4b7a 52% 74%,#2b9e94 74% 88%,#b3402f 88% 100%)}
-  .iz-head{text-align:center;padding:34px 26px 10px}
-  .iz-orn{color:#b3402f;letter-spacing:10px;font-size:15px;margin-bottom:12px}
-  .iznik h1,.iznik h2,.iznik h3{font-family:Georgia,"Times New Roman",serif;color:#1b4b7a;letter-spacing:.2px}
-  .iznik h1{font-size:2.4em;border:0;margin:0 0 8px;padding:0}
-  .iznik .sub{color:#6b6152;font-size:15px;margin:0 0 18px}
-  .iznik h2{font-size:1.25em;border:0;margin:30px 0 12px;padding:0 30px;display:flex;align-items:center;gap:10px}
-  .iznik h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d8c9a8,transparent)}
-  .iznik p,.iznik ul,.iznik ol,.iznik .callout,.iznik table,.iznik .grid2,.iznik .sign{margin-left:30px;margin-right:30px}
-  .iznik .iz-dot{width:9px;height:9px;background:#b3402f;transform:rotate(45deg);flex:0 0 auto}
-  .iznik .badge{filter:saturate(.85)}
-  .iznik .callout{background:#f3ecdc;border-left:4px solid #2b9e94;border-radius:4px}
-  .iznik .sign{background:#f5efe2;border:1px solid #e4d8c0}
-  .iznik .ava{background:linear-gradient(135deg,#1b4b7a,#2b9e94)}
-  .iznik a{color:#1b4b7a}
-  .iznik .feat{background:#fff;border-color:#e4d8c0}
-  .iznik .feat b{font-family:Georgia,serif;color:#1b4b7a}
-  /* ---- H: İslami geometrik ---- */
-  .islam{background:#fff;border:1px solid #d9d2c2;border-radius:14px;overflow:hidden;color:#1e2420}
-  .islam-hero{background-color:#0d3b2e;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-opacity='.38' stroke-width='1.2'%3E%3Cpath d='M36 6 L66 36 L36 66 L6 36 Z'/%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E");color:#f7f3ea;padding:38px 30px 32px;text-align:center}
-  .islam-hero h1{border:0;color:#fdfbf5;font-family:Georgia,serif;font-size:2.35em;letter-spacing:.5px;margin:0 0 8px;padding:0}
-  .islam-hero p{margin:0 0 16px;color:#d8e3dc;font-size:15px}
-  .islam-hero .line{width:64px;height:2px;background:#c8a24a;margin:0 auto 16px}
-  .islam h2{font-family:Georgia,serif;color:#0d3b2e;border-bottom:1px solid #e7e0cf;padding-bottom:6px}
-  .islam .callout{background:#f4f1e6;border-left:4px solid #c8a24a}
-  .islam .sign{background:#f8f6ef;border:1px solid #e7e0cf}
-  .islam .ava{background:linear-gradient(135deg,#0d3b2e,#c8a24a)}
-  .islam a{color:#0d6b52}
-  .islam .feat{border-color:#e7e0cf;background:#fff}
-  .islam .feat b{color:#0d3b2e}
-  .islam .chip{border-color:#e7e0cf;background:#f8f6ef}
 </style>
 </head>
 <body>
 
 <div class="bar">
-  <b>🧵 README Giyinme Kabini</b>
-  <span class="hint">baski-duzenleyici · gerçek içerikle 8 şablon · GitHub'a hiçbir şey gönderilmedi</span>
-  <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-v="a">A · Ürün vitrini</button>
-    <button role="tab" aria-selected="false" data-v="b">B · Minimal teknik</button>
-    <button role="tab" aria-selected="false" data-v="c">C · Galeri vitrin</button>
-    <button role="tab" aria-selected="false" data-v="d">D · Terminal</button>
-    <button role="tab" aria-selected="false" data-v="e">E · Kart / künye</button>
-    <button role="tab" aria-selected="false" data-v="f">F · Afiş</button>
-    <button role="tab" aria-selected="false" data-v="g">G · Osmanlı İznik</button>
-    <button role="tab" aria-selected="false" data-v="h">H · İslami geometrik</button>
-    <button role="tab" aria-selected="false" data-v="all">★ Tümünü gör</button>
-  </div>
+  <b>🧵 G &amp; H Tema Galerisi</b>
+  <span class="hint">10 model · baski-duzenleyici içeriğiyle · GitHub'a gönderilmedi</span>
+  <div class="tabs" role="tablist" id="tabs"></div>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="wrap"></div>
 
-<!-- ============ VARIANT A ============ -->
-<section class="card gh" id="v-a">
-  <div class="tag">Şablon A — Ürün vitrini</div>
+<script>
+const C = {
+  name: "Baskı Düzenleyici",
+  tagline: "PDF, JPG ve PNG dosyalarını kağıt üzerinde istediğin yere yerleştir — PDF indir veya doğrudan yazdır.",
+  desc: "Dosyayı kağıda mm hassasiyetle yerleştirir; karmaşık kargo etiketlerini bozmadan basar.",
+  feats: [
+    ["🎯 Hassas konum", "Sürükle-bırak veya mm cinsinden koordinat girişi."],
+    ["🖨️ Kaydetmeden yazdır", "PDF üretmeden doğrudan yazıcıya gönder."],
+    ["🗂️ Çoklu dosya", "Her dosya ayrı sayfa ya da hepsi tek sayfada."],
+    ["📐 Kağıt çeşitleri", "A4–A6, Letter, Legal, etiket ve özel mm."]
+  ],
+  steps: ["Dosyaları seç veya sürükle-bırak", "Kağıt boyutu, konum, ölçek ve döndürme ayarla", "<b>💾 PDF indir</b> veya <b>🖨️ Yazdır</b>"],
+  chips: ["🗂️ PDF · JPG · PNG · WebP", "📐 A4–A6 · Letter · Legal · etiket", "↩️ 0/90/180/270°", "🌍 TR / EN", "🖱️ Sürükle-bırak"]
+};
 
-  <div class="langs">🇹🇷 <b>Türkçe</b> &nbsp;·&nbsp; 🇬🇧 <a href="#">English</a></div>
+const THEMES = [
+  { id:"g1", family:"G", label:"G1 · İznik klasik",
+    vars:{bg:"#fbf8f1", fg:"#231f18", line:"#e4d8c0", accent:"#1b4b7a", accent2:"#2b9e94",
+          soft:"#f5efe2", card:"#ffffff", heroBg:"transparent", head:"Georgia,'Times New Roman',serif",
+          code:"#efe7d6", ava:"linear-gradient(135deg,#1b4b7a,#2b9e94)"},
+    orn:"❖ ✦ ❖", band:true, note:"Desen: İznik çinisi esintisi (dekoratif)" },
 
-  <div class="banner">
-    <span class="emoji">🖨️</span>
-    <h1>Baskı Düzenleyici</h1>
-    <p>PDF, JPG ve PNG dosyalarını kağıt üzerinde istediğin yere yerleştir — PDF olarak indir veya doğrudan yazdır.</p>
+  { id:"g2", family:"G", label:"G2 · Tezhip gece",
+    vars:{bg:"#0f1b33", fg:"#f2e8cf", line:"rgba(212,175,90,.32)", accent:"#d8b160", accent2:"#d4af5a",
+          soft:"rgba(255,255,255,.055)", card:"rgba(255,255,255,.04)", heroBg:"#0b1427",
+          head:"Georgia,'Times New Roman',serif", code:"rgba(255,255,255,.09)",
+          ava:"linear-gradient(135deg,#d4af5a,#8a6d3b)"},
+    orn:"❦ ✦ ❦", note:"Tezhip esintisi · gece paleti" },
+
+  { id:"g3", family:"G", label:"G3 · Ebru",
+    vars:{bg:"#fdf8f3", fg:"#3a2f2a", line:"#ecdfd4", accent:"#8a4f63", accent2:"#3f7d7a",
+          soft:"#f5ebe4", card:"#fffdfb", heroBg:"transparent", head:"Georgia,'Times New Roman',serif",
+          code:"#f0e4dc", ava:"linear-gradient(135deg,#8a4f63,#3f7d7a)"},
+    orn:"❀ 〜 ❀", note:"Ebru esintisi · yumuşak geçişler" },
+
+  { id:"g4", family:"G", label:"G4 · Kilim",
+    vars:{bg:"#f7efe2", fg:"#3a2416", line:"#e3cba9", accent:"#a4442f", accent2:"#c98a2e",
+          soft:"#f2e3cc", card:"#fffdf7", heroBg:"transparent",
+          head:"'Segoe UI',system-ui,sans-serif", code:"#efe1c9",
+          ava:"linear-gradient(135deg,#a4442f,#c98a2e), #a4442f", tracking:".02em"},
+    orn:"▚ ▞ ▚", band:true, note:"Anadolu kilim motifleri" },
+
+  { id:"g5", family:"G", label:"G5 · Hat levhası",
+    vars:{bg:"#faf7ef", fg:"#262421", line:"#cbb98f", accent:"#4a4335", accent2:"#8a6d3b",
+          soft:"#f3eee1", card:"transparent", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#efe9da",
+          ava:"linear-gradient(135deg,#8a6d3b,#4a4335)"},
+    orn:"✻", note:"Levha/hat çerçevesi · sade" },
+
+  { id:"h1", family:"H", label:"H1 · Zümrüt yıldız",
+    vars:{bg:"#ffffff", fg:"#1e2420", line:"#e7e0cf", accent:"#0d3b2e", accent2:"#c8a24a",
+          soft:"#f8f6ef", card:"#ffffff", heroBg:"#0d3b2e",
+          head:"Georgia,'Times New Roman',serif", code:"#f1eee3",
+          ava:"linear-gradient(135deg,#0d3b2e,#c8a24a)"},
+    orn:"", note:"Sekiz köşeli yıldız deseni" },
+
+  { id:"h2", family:"H", label:"H2 · Zellige",
+    vars:{bg:"#fdfdfb", fg:"#14312f", line:"#d9e6e2", accent:"#0f6b6b", accent2:"#c8a24a",
+          soft:"#eef6f4", card:"#ffffff", heroBg:"#0f6b6b",
+          head:"'Segoe UI',system-ui,sans-serif", code:"#e8f2ef",
+          ava:"linear-gradient(135deg,#0f6b6b,#c8a24a)"},
+    orn:"◈ ◈ ◈", note:"Fas zellige çinisi esintisi" },
+
+  { id:"h3", family:"H", label:"H3 · Gece yarısı",
+    vars:{bg:"#0a1024", fg:"#e8ecf7", line:"rgba(200,162,74,.26)", accent:"#e8c26a", accent2:"#6ea8d8",
+          soft:"rgba(255,255,255,.05)", card:"rgba(255,255,255,.04)", heroBg:"#070c1c",
+          head:"Georgia,'Times New Roman',serif", code:"rgba(255,255,255,.08)",
+          ava:"linear-gradient(135deg,#e8c26a,#6ea8d8)"},
+    orn:"☾ ✦ ☾", note:"Gece paleti · yıldız ve hilal" },
+
+  { id:"h4", family:"H", label:"H4 · Mashrabiya",
+    vars:{bg:"#f6efdd", fg:"#2b2a24", line:"#e0d3b6", accent:"#1f4e79", accent2:"#b06a3b",
+          soft:"#efe5cd", card:"#fffdf6", heroBg:"#f3ead4",
+          head:"Georgia,'Times New Roman',serif", code:"#ece0c8",
+          ava:"linear-gradient(135deg,#1f4e79,#b06a3b)"},
+    orn:"▦ ✦ ▦", note:"Mashrabiya kafes deseni" },
+
+  { id:"h5", family:"H", label:"H5 · Sade kubbe",
+    vars:{bg:"#ffffff", fg:"#22302b", line:"#e3e8e4", accent:"#1f5c45", accent2:"#8fb3a3",
+          soft:"#f2f7f4", card:"#ffffff", heroBg:"#ffffff",
+          head:"'Segoe UI',system-ui,sans-serif", code:"#eef4f0",
+          ava:"linear-gradient(135deg,#1f5c45,#8fb3a3)"},
+    orn:"", note:"Kubbe kemeri · çizgi minimal" }
+];
+
+const ns = "http://www.w3.org/2000/svg";
+function styleOf(t){
+  return Object.entries(t.vars).map(([k,v]) => `--${k}:${v}`).join(';');
+}
+function badges(t){
+  const a = t.vars.accent.replace('#',''), b = t.vars.accent2.replace('#','');
+  return [
+    `<img alt="" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat-square">`,
+    `<img alt="" src="https://img.shields.io/badge/kurulum-gerekmez-${b}?style=flat-square">`,
+    `<img alt="" src="https://img.shields.io/badge/lisans-MIT-${a}?style=flat-square">`,
+    `<img alt="" src="https://img.shields.io/badge/telegram-%40yeb__dbm-${a}?logo=telegram&logoColor=white&style=flat-square">`
+  ].join('');
+}
+
+function sectionHTML(t){
+  return `
+<section class="card theme hidden" id="v-${t.id}" data-theme="${t.id}" style="${styleOf(t)}">
+  ${t.band ? '<div class="band"></div>' : ''}
+  <div class="tag">${t.label}</div>
+  <div class="hero">
+    ${t.orn ? `<div class="orn">${t.orn}</div>` : ''}
+    <h1>${C.name}</h1>
+    <p class="tagline">${C.tagline}</p>
+    <div class="badges">${badges(t)}</div>
   </div>
-
-  <p>
-    <img class="badge" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat-square" alt="JavaScript">
-    <img class="badge" src="https://img.shields.io/badge/kurulum-gerekmez-2da44e?style=flat-square" alt="Kurulum gerekmez">
-    <img class="badge" src="https://img.shields.io/badge/lisans-MIT-0969da?style=flat-square" alt="MIT">
-    <img class="badge" src="https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white&style=flat-square" alt="Windows">
-    <img class="badge" src="https://img.shields.io/badge/telegram-%40yeb__dbm-26A5E4?logo=telegram&logoColor=white&style=flat-square" alt="Telegram">
-  </p>
-
-  <div class="cta">
-    <a class="btn" href="#">⬇️ Hemen dene (start.bat)</a>
-    <a class="btn alt" href="#">📸 Ekran görüntüleri</a>
-  </div>
-
-  <h2>📸 Önizleme</h2>
-  <div class="shot"><div class="inner"><span>🖼️</span>docs/editor.png — sürükle-bırak düzenleme ekranı</div></div>
-  <p class="cap">Dosyayı sürükle, mm cinsinden konumlandır, tek tuşla yazdır.</p>
-
-  <h2>✨ Ne yapar?</h2>
-  <div class="grid2">
-    <div class="feat"><b>🎯 Hassas yerleştirme</b><span>Fareyle taşı veya mm koordinat gir; A4'ten etiket boyutlarına kadar her ölçü.</span></div>
-    <div class="feat"><b>🖨️ Kaydetmeden yazdır</b><span>PDF indirmeden doğrudan yazıcıya gönder; kargo etiketi maskeleri bozulmaz.</span></div>
-    <div class="feat"><b>🗂️ Çoklu dosya</b><span>Her dosya ayrı sayfa ya da hepsi tek sayfada — PDF, JPG, PNG, WebP.</span></div>
-    <div class="feat"><b>🌍 TR / EN arayüz</b><span>Üstteki dil seçiciyle anında dil değişir, tercih tarayıcıda saklanır.</span></div>
-  </div>
-
-  <h2>🚀 Kurulum</h2>
-  <div class="callout">✅ <b>Kurulum gerekmez.</b> Klasördeki <code>start.bat</code> dosyasına çift tıkla, tarayıcı kendiliğinden açılır. İlk açılışta gerekli paketler otomatik indirilir.</div>
-
-  <h2>📖 Kullanım</h2>
-  <ol>
-    <li>Dosyaları sürükle-bırak veya seç — önizlemede fareyle taşı / mm'den konum gir</li>
-    <li>Kağıt boyutunu seç (A4 varsayılan) veya özel mm boyutu gir</li>
-    <li>Ölçek, döndürme ve ızgara ayarlarını yap</li>
-    <li><b>💾 PDF indir</b> veya <b>🖨️ Yazdır (kaydetmeden)</b></li>
-  </ol>
-
-  <h2>🧾 Özellikler</h2>
-  <ul>
-    <li>Çoklu dosya; her dosya ayrı sayfa veya hepsi tek sayfada</li>
-    <li>PDF (çok sayfalı), JPG, PNG, WebP</li>
-    <li>A4/A5/A6/Letter/Legal/etiket boyutları + özel mm</li>
-    <li>Yüzde, genişliğe/yüksekliğe sığdır, elle mm, 0/90/180/270° döndürme</li>
-    <li>Sürükle-bırak + mm koordinat girişi</li>
-    <li>Kargo etiketlerindeki karmaşık maske/blend yapıları sorunsuz basılır</li>
-  </ul>
-
-  <h2>❓ SSS</h2>
-  <details><summary><b>Python/Node kurmam gerekiyor mu?</b></summary><p style="margin-top:10px">Hayır. <code>start.bat</code> gerekli ortamı kendisi hazırlar.</p></details>
-  <details><summary><b>Yazdırma neden PDF'ten farklı çıkıyor?</b></summary><p style="margin-top:10px">Yazıcı sürücüsünde "Kenarlıksız / gerçek boyut" seçeneklerini kontrol et; uygulama mm ölçüsünü birebir gönderir.</p></details>
-
-  <div class="sign">
-    <div class="ava">B</div>
-    <div>
-      <b>balyiyen</b> tarafından yapıldı · <a href="https://t.me/yeb_dbm">💬 Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">🧰 Diğer araçlar</a>
-      <small>Vibecoding ile geliştirildi · MIT lisansı</small>
-    </div>
-  </div>
-</section>
-
-<!-- ============ VARIANT B ============ -->
-<section class="card gh hidden" id="v-b">
-  <div class="tag">Şablon B — Minimal teknik</div>
-
-  <div class="langs">🇹🇷 <b>Türkçe</b> &nbsp;·&nbsp; 🇬🇧 <a href="#">English</a></div>
-
-  <h1>Baskı Düzenleyici</h1>
-
-  <p>PDF, JPG ve PNG dosyalarını kağıt üzerinde istediğin yere yerleştirip PDF olarak indiren veya doğrudan yazdıran basit bir araç.</p>
-
-  <p>
-    <img class="badge" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat-square" alt="JavaScript">
-    <img class="badge" src="https://img.shields.io/badge/lisans-MIT-0969da?style=flat-square" alt="MIT">
-    <img class="badge" src="https://img.shields.io/badge/telegram-%40yeb__dbm-26A5E4?logo=telegram&logoColor=white&style=flat-square" alt="Telegram">
-  </p>
-
-  <h2>Kurulum</h2>
-  <p><b>Kurulum gerekmez.</b> <code>start.bat</code> dosyasına çift tıkla; tarayıcı kendiliğinden açılır. İlk açılışta gerekli paketler otomatik indirilir.</p>
-
-  <h2>Kullanım</h2>
-  <ul>
-    <li>Dosyaları sürükle-bırak veya seç → önizlemede fareyle taşı / mm'den konum gir</li>
-    <li>Kağıt boyutunu seç (A4 varsayılan) veya özel mm boyutu gir</li>
-    <li>Ölçek, döndürme ve ızgara ayarlarını yap</li>
-    <li><b>💾 PDF indir</b> veya <b>🖨️ Yazdır (kaydetmeden)</b></li>
-  </ul>
-
-  <h2>Özellikler</h2>
-  <ul>
-    <li>Çoklu dosya; her dosya ayrı sayfa veya hepsi tek sayfada</li>
-    <li>PDF (çok sayfalı), JPG, PNG, WebP</li>
-    <li>A4/A5/A6/Letter/Legal/etiket boyutları + özel mm</li>
-    <li>Yüzde, genişliğe/yüksekliğe sığdır, elle mm, 0/90/180/270° döndürme</li>
-    <li>Sürükle-bırak + mm koordinat girişi</li>
-    <li>Kargo etiketlerindeki karmaşık maske/blend yapıları sorunsuz basılır</li>
-  </ul>
-
-  <h2>Geliştirme</h2>
-  <pre><code>npm.cmd test        # PDF üretim testi
-npm.cmd run test:e2e # tarayıcı testi (sunucu açıkken)</code></pre>
-
-  <h2>Lisans</h2>
-  <p>MIT — ayrıntılar için <code>LICENSE</code> dosyasına bak.</p>
-
-  <hr>
-  <p style="font-size:14px;color:#59636e">balyiyen · <a href="https://t.me/yeb_dbm">Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">Diğer araçlar</a> · Vibecoding ile yapıldı</p>
-</section>
-
-<!-- ============ VARIANT C ============ -->
-<section class="card gh hidden" id="v-c">
-  <div class="tag">Şablon C — Galeri vitrin</div>
-
-  <div class="langs">🇹🇷 <b>Türkçe</b> &nbsp;·&nbsp; 🇬🇧 <a href="#">English</a></div>
-
-  <div class="center">
-    <h1 style="border:0">🖨️ Baskı Düzenleyici</h1>
-    <p style="color:#59636e;margin-bottom:18px">Kağıda yerleştir · PDF indir · yazdır</p>
-    <p>
-      <img class="badge" src="https://img.shields.io/badge/kurulum-gerekmez-2da44e?style=flat-square" alt="">
-      <img class="badge" src="https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white&style=flat-square" alt="">
-      <img class="badge" src="https://img.shields.io/badge/lisans-MIT-0969da?style=flat-square" alt="">
-    </p>
-  </div>
-
-  <h2>Ekran görüntüleri</h2>
-  <div class="gal">
-    <div><div class="shot"><div class="inner"><span>🖼️</span>docs/editor.png</div></div><div class="galcap">Düzenleme ekranı</div></div>
-    <div><div class="shot"><div class="inner"><span>📄</span>docs/print.png</div></div><div class="galcap">Yazdırma önizlemesi</div></div>
-    <div><div class="shot"><div class="inner"><span>📐</span>docs/offset.png</div></div><div class="galcap">mm bazlı konumlandırma</div></div>
-    <div><div class="shot"><div class="inner"><span>🏷️</span>docs/label.png</div></div><div class="galcap">Kargo etiketi</div></div>
-  </div>
-
-  <h2>Neler var?</h2>
-  <div class="chips">
-    <span class="chip">🖱️ Sürükle-bırak</span>
-    <span class="chip">📐 mm koordinat</span>
-    <span class="chip">📄 PDF · JPG · PNG · WebP</span>
-    <span class="chip">🧻 A4 · A5 · A6 · Letter · Legal · etiket</span>
-    <span class="chip">↩️ 0/90/180/270°</span>
-    <span class="chip">🌍 TR / EN</span>
-    <span class="chip">🖨️ Kaydetmeden yazdır</span>
-  </div>
-
-  <h2>Kurulum</h2>
-  <div class="callout">✅ <code>start.bat</code> dosyasına çift tıkla — tarayıcı açılır, paketler otomatik iner.</div>
-
-  <div class="sign">
-    <div class="ava">B</div>
-    <div>
-      <b>balyiyen</b> · <a href="https://t.me/yeb_dbm">💬 Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">🧰 Diğer araçlar</a>
-      <small>Vibecoding ile geliştirildi</small>
-    </div>
-  </div>
-
-  <p class="note">Bu sayfa bir önizlemedir; gerçek README'de görseller repodaki <code>docs/</code> klasöründen gelir.</p>
-</section>
-
-<!-- ============ VARIANT D ============ -->
-<section class="card hidden" id="v-d">
-  <div class="tag">Şablon D — Terminal</div>
-  <div class="term">
-    <div class="ascii">▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-  B A S K I   D Ü Z E N L E Y İ C İ   v1.0
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀</div>
-
-    <p class="p">print_layout(tool) → PDF, JPG, PNG dosyalarını kağıda yerleştir, yazdır.</p>
-
-    <p>
-      <img class="badge" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat-square&labelColor=0d1117" alt="">
-      <img class="badge" src="https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white&style=flat-square&labelColor=0d1117" alt="">
-      <img class="badge" src="https://img.shields.io/badge/lisans-MIT-2da44e?style=flat-square&labelColor=0d1117" alt="">
-    </p>
-
-    <p><span class="y">$</span> start.bat</p>
-    <p class="p"># tarayıcı açılır, paketler otomatik iner</p>
-
-    <p><span class="k">✔</span> dosya seç / sürükle-bırak<br>
-       <span class="k">✔</span> kağıt: A4 ▸ 210×297 mm<br>
-       <span class="k">✔</span> konum: 12.5 mm, 30 mm<br>
-       <span class="k">✔</span> PDF indir · <span class="k">✔</span> yazdır</p>
-
-    <h2>├─ özellikler</h2>
-    <p>├─ çoklu dosya · her dosya ayrı sayfa<br>
-       ├─ PDF · JPG · PNG · WebP<br>
-       ├─ A4 · A5 · A6 · Letter · Legal · etiket · özel mm<br>
-       ├─ 0/90/180/270° · ölçek · ızgara<br>
-       └─ kargo etiketi maskeleri bozulmaz</p>
-
-    <h2>├─ geliştirici</h2>
-    <p><span class="p">$</span> npm.cmd test <span class="p"># PDF üretim testi</span><br>
-       <span class="p">$</span> npm.cmd run test:e2e <span class="p"># tarayıcı testi</span></p>
-
-    <hr>
-    <p class="p">© balyiyen · <a href="https://t.me/yeb_dbm">telegram/yeb_dbm</a> · <a href="https://github.com/balyiyen?tab=repositories">diğer araçlar</a><br>
-       vibecoding ile yapıldı</p>
-  </div>
-</section>
-
-<!-- ============ VARIANT E ============ -->
-<section class="card gh hidden" id="v-e">
-  <div class="tag">Şablon E — Kart / künye</div>
-
-  <div class="langs">🇹🇷 <b>Türkçe</b> &nbsp;·&nbsp; 🇬🇧 <a href="#">English</a></div>
-
-  <div class="repocard">
-    <div class="ava" style="width:56px;height:56px;font-size:22px">B</div>
-    <div class="meta">
-      <h2>Baskı Düzenleyici</h2>
-      <p>PDF, JPG ve PNG dosyalarını kağıt üzerinde istediğin yere yerleştir, yazdır.</p>
-      <span class="r">● JavaScript &nbsp; · &nbsp; ⚖ MIT &nbsp; · &nbsp; 🪟 Windows</span>
-    </div>
-    <a class="btn" href="#">⬇️ İndir / Dene</a>
-  </div>
-
-  <h2>Künye</h2>
-  <table class="kv">
-    <tr><th>Araç</th><td>Baskı Düzenleyici</td></tr>
-    <tr><th>Ne yapar</th><td>Dosyaları kağıt üzerinde mm hassasiyetle konumlandırır, PDF üretir veya yazdırır</td></tr>
-    <tr><th>Kurulum</th><td>Gerekmez — <code>start.bat</code></td></tr>
-    <tr><th>Platform</th><td>Windows + modern tarayıcı</td></tr>
-    <tr><th>Diller</th><td>🇹🇷 Türkçe · 🇬🇧 English</td></tr>
-    <tr><th>Lisans</th><td>MIT</td></tr>
-  </table>
-
-  <h2>Kağıt desteği</h2>
-  <table>
-    <tr><th>Boyut</th><th>Destek</th></tr>
-    <tr><td>A4 · A5 · A6</td><td class="yes">✅</td></tr>
-    <tr><td>Letter · Legal</td><td class="yes">✅</td></tr>
-    <tr><td>Etiket boyutları</td><td class="yes">✅</td></tr>
-    <tr><td>Özel mm</td><td class="yes">✅</td></tr>
-  </table>
-
-  <h2>Kurulum</h2>
-  <div class="callout">✅ <code>start.bat</code> dosyasına çift tıkla, tarayıcı kendiliğinden açılır.</div>
-
-  <h2>Kullanım</h2>
-  <ol>
-    <li>Dosyayı sürükle-bırak veya seç — önizlemede taşı / mm gir</li>
-    <li>Kağıt boyutu, ölçek, döndürme, ızgara ayarları</li>
-    <li><b>💾 PDF indir</b> veya <b>🖨️ Yazdır</b></li>
-  </ol>
-
-  <div class="sign">
-    <div class="ava">B</div>
-    <div><b>balyiyen</b> · <a href="https://t.me/yeb_dbm">💬 Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">🧰 Diğer araçlar</a>
-      <small>Vibecoding ile geliştirildi</small></div>
-  </div>
-</section>
-
-<!-- ============ VARIANT F ============ -->
-<section class="card gh hidden" id="v-f">
-  <div class="tag">Şablon F — Afiş</div>
-
-  <div class="poster">
-    <div class="kicker">balyiyen · araç</div>
-    <h1>Baskı<br>Düzenleyici</h1>
-    <p>Kağıda yerleştir, yazdır. Bu kadar. PDF, JPG ve PNG dosyalarını mm hassasiyetle konumlandır.</p>
-  </div>
-
-  <div class="stats">
-    <div><b>4</b><span>dosya türü</span></div>
-    <div><b>10+</b><span>kağıt boyutu</span></div>
-    <div><b>0</b><span>kurulum adımı</span></div>
-    <div><b>1</b><span>tıkla başla</span></div>
-  </div>
-
-  <h2>Kurulum</h2>
-  <div class="callout">✅ Klasördeki <code>start.bat</code> dosyasına çift tıkla — tarayıcı açılır, paketler otomatik iner.</div>
-
-  <h2>Öne çıkanlar</h2>
-  <div class="chips">
-    <span class="chip">🖱️ Sürükle-bırak</span>
-    <span class="chip">📐 mm koordinat</span>
-    <span class="chip">↩️ 0/90/180/270°</span>
-    <span class="chip">🏷️ Kargo etiketi</span>
-    <span class="chip">🌍 TR / EN</span>
-    <span class="chip">🖨️ Kaydetmeden yazdır</span>
-  </div>
-
-  <h2>Kullanım</h2>
-  <ol>
-    <li>Dosyaları seç veya sürükle</li>
-    <li>Kağıt boyutu + konum + ölçek</li>
-    <li><b>💾 PDF indir</b> veya <b>🖨️ Yazdır</b></li>
-  </ol>
-
-  <div class="sign">
-    <div class="ava">B</div>
-    <div><b>balyiyen</b> · <a href="https://t.me/yeb_dbm">💬 Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">🧰 Diğer araçlar</a>
-      <small>Vibes ile yapıldı · MIT</small></div>
-  </div>
-</section>
-
-<!-- ============ VARIANT G ============ -->
-<section class="card hidden" id="v-g">
-  <div class="tag">Şablon G — Osmanlı / İznik</div>
-  <div class="iznik">
-    <div class="iz-band"></div>
-    <div class="iz-head">
-      <div class="iz-orn">❖ ✦ ❖</div>
-      <h1>Baskı Düzenleyici</h1>
-      <p class="sub">Kağıda yerleştir · konumlandır · yazdır</p>
-      <p>
-        <img class="badge" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat-square" alt="">
-        <img class="badge" src="https://img.shields.io/badge/kurulum-gerekmez-2b9e94?style=flat-square" alt="">
-        <img class="badge" src="https://img.shields.io/badge/lisans-MIT-1b4b7a?style=flat-square" alt="">
-        <img class="badge" src="https://img.shields.io/badge/telegram-%40yeb__dbm-b3402f?logo=telegram&logoColor=white&style=flat-square" alt="">
-      </p>
-    </div>
-
-    <h2><span class="iz-dot"></span> Ne yapar?</h2>
-    <p>PDF, JPG ve PNG dosyalarını kağıt üzerinde istediğin yere yerleştirir; PDF olarak indirir veya doğrudan yazıcıya gönderir.</p>
-
+  <div class="body">
+    <h2>Ne yapar?</h2>
+    <p>${C.desc}</p>
     <div class="grid2">
-      <div class="feat"><b>🎯 Hassas konum</b><span>Fareyle taşı veya mm cinsinden koordinat gir.</span></div>
-      <div class="feat"><b>🖨️ Doğrudan yazdır</b><span>PDF kaydetmeden yazdır; kargo etiketi maskeleri bozulmaz.</span></div>
-      <div class="feat"><b>🗂️ Çoklu dosya</b><span>Ayrı sayfalar ya da hepsi tek sayfada.</span></div>
-      <div class="feat"><b>📐 Kağıt çeşitleri</b><span>A4–A6, Letter, Legal, etiket ve özel mm.</span></div>
+      ${C.feats.map(([h,s]) => `<div class="feat"><b>${h}</b><span>${s}</span></div>`).join('')}
     </div>
-
-    <h2><span class="iz-dot"></span> Kurulum</h2>
+    <h2>Kurulum</h2>
     <div class="callout">✅ <b>Kurulum gerekmez.</b> <code>start.bat</code> dosyasına çift tıkla; tarayıcı açılır, paketler otomatik iner.</div>
-
-    <h2><span class="iz-dot"></span> Kullanım</h2>
-    <ol>
-      <li>Dosyaları seç veya sürükle-bırak</li>
-      <li>Kağıt boyutu, ölçek, döndürme, ızgara</li>
-      <li><b>💾 PDF indir</b> veya <b>🖨️ Yazdır</b></li>
-    </ol>
-
+    <h2>Kullanım</h2>
+    <ol>${C.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    <h2>Özellikler</h2>
+    <div class="chips">${C.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
     <div class="sign">
       <div class="ava">B</div>
       <div><b>balyiyen</b> · <a href="https://t.me/yeb_dbm">💬 Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">🧰 Diğer araçlar</a>
-        <small>Vibecoding ile geliştirildi · Desen: İznik çinisi esintisi (dini metin içermez)</small></div>
+        <small>Vibecoding ile geliştirildi · ${t.note}</small></div>
     </div>
   </div>
-</section>
+</section>`;
+}
 
-<!-- ============ VARIANT H ============ -->
-<section class="card hidden" id="v-h">
-  <div class="tag">Şablon H — İslami geometrik</div>
-  <div class="islam">
-    <div class="islam-hero">
-      <h1>Baskı Düzenleyici</h1>
-      <div class="line"></div>
-      <p>Kağıda yerleştir, yazdır. Sekiz köşeli yıldız, sonsuz desen — sade bir araç.</p>
-      <p>
-        <img class="badge" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat-square&labelColor=0d3b2e" alt="">
-        <img class="badge" src="https://img.shields.io/badge/kurulum-gerekmez-c8a24a?style=flat-square&labelColor=0d3b2e" alt="">
-        <img class="badge" src="https://img.shields.io/badge/lisans-MIT-c8a24a?style=flat-square&labelColor=0d3b2e" alt="">
-      </p>
-    </div>
+const wrap = document.getElementById('wrap');
+const tabs = document.getElementById('tabs');
 
-    <div style="padding:0 30px 30px">
-      <h2>Ne yapar?</h2>
-      <p>PDF, JPG ve PNG dosyalarını kağıt üzerinde mm hassasiyetle konumlandırır; PDF üretir ya da doğrudan yazdırır.</p>
+// build
+wrap.insertAdjacentHTML('beforeend', THEMES.map(sectionHTML).join(''));
+const allSection = document.createElement('section');
+allSection.className = 'card hidden'; allSection.id = 'v-all';
+allSection.innerHTML = '<div class="tag">Tüm modeller — küçük önizleme, dokun ve tam boy aç</div><div class="ovgrid"></div>';
+wrap.appendChild(allSection);
 
-      <div class="grid2">
-        <div class="feat"><b>🎯 Hassas konum</b><span>Sürükle-bırak veya mm koordinat.</span></div>
-        <div class="feat"><b>🖨️ Kaydetmeden yazdır</b><span>Etiket maskeleri bozulmadan basılır.</span></div>
-      </div>
+const btnAll = document.createElement('button');
+btnAll.dataset.v = 'all'; btnAll.textContent = '★ Tümünü gör'; btnAll.setAttribute('role','tab');
+btnAll.setAttribute('aria-selected','false');
+tabs.appendChild(btnAll);
 
-      <h2>Kurulum</h2>
-      <div class="callout">✅ <code>start.bat</code> dosyasına çift tıkla — hepsi bu.</div>
+THEMES.forEach(t => {
+  const b = document.createElement('button');
+  b.dataset.v = t.id; b.textContent = t.label; b.setAttribute('role','tab');
+  b.setAttribute('aria-selected', t.id === THEMES[0].id ? 'true' : 'false');
+  tabs.insertBefore(b, btnAll);
+});
 
-      <h2>Öne çıkanlar</h2>
-      <div class="chips">
-        <span class="chip">🗂️ PDF · JPG · PNG · WebP</span>
-        <span class="chip">📐 A4–A6 · Letter · Legal · etiket</span>
-        <span class="chip">↩️ 0/90/180/270°</span>
-        <span class="chip">🌍 TR / EN</span>
-      </div>
+const views = {};
+document.querySelectorAll('section.card[id^="v-"]').forEach(el => { views[el.id.slice(2)] = el; });
 
-      <div class="sign" style="margin-left:0;margin-right:0">
-        <div class="ava">B</div>
-        <div><b>balyiyen</b> · <a href="https://t.me/yeb_dbm">💬 Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">🧰 Diğer araçlar</a>
-          <small>Vibecoding ile geliştirildi · Geometrik desen, kültürel esinti</small></div>
-      </div>
-    </div>
-  </div>
-</section>
+function buildOverview(){
+  const host = allSection.querySelector('.ovgrid');
+  if (host.dataset.ready) return;
+  THEMES.forEach(t => {
+    const el = views[t.id];
+    const box = document.createElement('div'); box.className = 'minibox';
+    const cap = document.createElement('div'); cap.className = 'minicap';
+    cap.innerHTML = `<b>${t.label}</b><span>dokun → tam boy</span>`;
+    const frame = document.createElement('div'); frame.className = 'miniframe';
+    const clone = el.cloneNode(true);
+    clone.removeAttribute('id'); clone.classList.remove('hidden');
+    clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    frame.appendChild(clone);
+    box.append(cap, frame);
+    box.addEventListener('click', () => select(t.id));
+    host.appendChild(box);
+  });
+  host.dataset.ready = '1';
+}
 
-<!-- ============ OVERVIEW ============ -->
-<section class="card hidden" id="v-all">
-  <div class="tag">Tüm şablonlar — küçük önizleme, tıkla ve tam boy aç</div>
-  <div class="ovgrid"></div>
-</section>
+function select(v){
+  document.querySelectorAll('.tabs button').forEach(x =>
+    x.setAttribute('aria-selected', x.dataset.v === v ? 'true' : 'false'));
+  Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== v));
+  if (v === 'all') buildOverview();
+}
 
-</div>
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  select(b.dataset.v);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
-<script>
-  const btns = document.querySelectorAll('.tabs button');
-  const views = {};
-  document.querySelectorAll('section.card[id^="v-"]').forEach(el => { views[el.id.slice(2)] = el; });
-
-  const labels = { a:'A · Ürün vitrini', b:'B · Minimal teknik', c:'C · Galeri vitrin',
-                   d:'D · Terminal', e:'E · Kart / künye', f:'F · Afiş',
-                   g:'G · Osmanlı İznik', h:'H · İslami geometrik' };
-
-  function select(v) {
-    btns.forEach(x => x.setAttribute('aria-selected', x.dataset.v === v ? 'true' : 'false'));
-    Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== v));
-    if (v === 'all') buildOverview();
-  }
-
-  function buildOverview() {
-    const host = document.querySelector('#v-all .ovgrid');
-    if (host.dataset.ready) return;
-    Object.entries(views).forEach(([k, el]) => {
-      if (k === 'all') return;
-      const box = document.createElement('div');
-      box.className = 'minibox';
-      const cap = document.createElement('div');
-      cap.className = 'minicap';
-      cap.innerHTML = '<b>' + (labels[k] || k.toUpperCase()) + '</b><span>tıkla → tam boy</span>';
-      const frame = document.createElement('div');
-      frame.className = 'miniframe';
-      const clone = el.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.classList.remove('hidden');
-      clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-      frame.appendChild(clone);
-      box.appendChild(cap);
-      box.appendChild(frame);
-      box.addEventListener('click', () => select(k));
-      host.appendChild(box);
-    });
-    host.dataset.ready = '1';
-  }
-
-  btns.forEach(b => b.addEventListener('click', () => {
-    select(b.dataset.v);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }));
+// start
+select(THEMES[0].id);
 </script>
 </body>
 </html>
