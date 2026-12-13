@@ -31,18 +31,20 @@
   .theme .band{height:9px;background:var(--gold)}
   .theme .imgband img{width:100%;height:92px;object-fit:cover;display:block}
   .theme .imgband.tall img{height:180px;object-position:center 22%}
+  .theme .imgband.thin img{height:34px;object-position:center 46%;opacity:.9}
   .theme .hero{padding:34px 32px 24px;text-align:center;position:relative}
   .theme .hero.photo{padding:0;overflow:hidden;text-align:left}
   .theme .hero.photo > img{width:100%;height:250px;object-fit:cover;display:block}
   .theme .hero.photo > img.pos-cami{object-position:center 55%}
   .theme .hero.photo > img.pos-saray{object-position:center 32%}
   .theme .hero.photo .over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
-       padding:22px 28px;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.72) 100%)}
+       padding:22px 28px;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.34) 42%,rgba(0,0,0,.84) 100%)}
   .theme h1{font-family:var(--head);font-size:2.55em;line-height:1.08;margin:0 0 10px;color:var(--accent);
        letter-spacing:.01em;font-weight:700}
   .theme .hero.photo h1{color:#f6e7c0;text-shadow:0 2px 14px rgba(0,0,0,.55);font-size:2.2em}
   .theme .tagline{margin:0 auto 16px;max-width:44em;font-size:15px;opacity:.85}
-  .theme .hero.photo .tagline{color:#efe6d2;margin-bottom:12px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .theme .hero.photo .tagline{color:#fffdf3;margin-bottom:12px;opacity:1;font-weight:500;
+       text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7)}
   .theme .badges img{height:20px;margin:2px 3px;vertical-align:middle}
   .theme .body{padding:6px 32px 10px}
   .theme h2{font-family:var(--head);color:var(--accent);font-size:1.32em;margin:26px 0 10px;
@@ -81,6 +83,7 @@
   .theme[data-theme=j1] h1{font-size:2.9em;letter-spacing:.04em;color:#f0d79a;
       text-shadow:0 2px 0 #5d2b18,0 0 26px rgba(230,200,119,.25)}
   .theme[data-theme=j1] .orn{color:#c9a24a;letter-spacing:14px;font-size:15px;margin-bottom:6px}
+  .theme[data-theme=j1] .tagline{color:#f8eed6;opacity:1}
   .theme[data-theme=j1] h2{color:#e6c877;font-size:1.42em}
   .theme[data-theme=j1] .feat{border-color:rgba(201,162,74,.4);border-radius:2px}
   .theme[data-theme=j1] .feat b{color:#f0d79a}
@@ -345,6 +348,7 @@ function sectionHTML(t){
   let band = '';
   if (t.id === 'j1' || t.id === 'j6') band = `<div class="imgband"><img src="${IMG.banner}" alt=""></div>`;
   if (t.id === 'j2') band = `<div class="imgband tall"><img src="${IMG.yazma}" alt=""></div>`;
+  if (t.id === 'j4') band = `<div class="imgband thin"><img src="${IMG.banner}" alt=""></div>`;
   const strip = (t.id === 'j3' || t.id === 'j6')
     ? `<div class="strip"><img src="${IMG.banner}" alt=""></div>` : '';
   return `
