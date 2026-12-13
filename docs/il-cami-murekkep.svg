@@ -1,9 +1,9 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" fill="none"
-     stroke="#4a3a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+     stroke="#3a2c1a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
   <!-- zemin -->
   <path d="M20 288 H880"/>
-  <path d="M178 280 H722" stroke-width="1.3"/>
-  <path d="M166 286 H734" stroke-width="1.3"/>
+  <path d="M178 280 H722" stroke-width="1.8"/>
+  <path d="M166 286 H734" stroke-width="1.8"/>
 
   <!-- ana gÃ¶vde -->
   <path d="M316 192 H584"/>
@@ -12,15 +12,15 @@
 
   <!-- ana kubbe -->
   <path d="M316 192 C316 120 364 64 450 56 C536 64 584 120 584 192 Z"/>
-  <path d="M316 176 H584" stroke-width="1.3"/>
-  <path d="M316 184 H584" stroke-width="1.3"/>
+  <path d="M316 176 H584" stroke-width="1.8"/>
+  <path d="M316 184 H584" stroke-width="1.8"/>
   <!-- dilimler -->
-  <path d="M362 186 C366 128 400 80 450 72" stroke-width="1.2"/>
-  <path d="M538 186 C534 128 500 80 450 72" stroke-width="1.2"/>
-  <path d="M400 189 C404 136 424 92 450 84" stroke-width="1.1"/>
-  <path d="M500 189 C496 136 476 92 450 84" stroke-width="1.1"/>
-  <path d="M336 186 C342 134 372 96 404 76" stroke-width="1" opacity=".85"/>
-  <path d="M564 186 C558 134 528 96 496 76" stroke-width="1" opacity=".85"/>
+  <path d="M362 186 C366 128 400 80 450 72" stroke-width="1.7"/>
+  <path d="M538 186 C534 128 500 80 450 72" stroke-width="1.7"/>
+  <path d="M400 189 C404 136 424 92 450 84" stroke-width="1.6"/>
+  <path d="M500 189 C496 136 476 92 450 84" stroke-width="1.6"/>
+  <path d="M336 186 C342 134 372 96 404 76" stroke-width="1.5" opacity=".85"/>
+  <path d="M564 186 C558 134 528 96 496 76" stroke-width="1.5" opacity=".85"/>
 
   <!-- alem -->
   <path d="M450 56 V36"/>
@@ -33,8 +33,8 @@
   <path d="M202 216 V244"/><path d="M322 216 V244"/>
   <path d="M578 216 V244"/><path d="M698 216 V244"/>
   <path d="M202 244 H322"/><path d="M578 244 H698"/>
-  <path d="M202 232 H322" stroke-width="1" opacity=".8"/>
-  <path d="M578 232 H698" stroke-width="1" opacity=".8"/>
+  <path d="M202 232 H322" stroke-width="1.5" opacity=".8"/>
+  <path d="M578 232 H698" stroke-width="1.5" opacity=".8"/>
 
   <!-- revak kemerleri -->
   <path d="M330 280 V246 a27 27 0 0 1 54 0 V280"/>
@@ -53,8 +53,8 @@
   <path d="M158.5 66 L175 100 H142 Z"/>
   <path d="M158.5 66 V46"/><circle cx="158.5" cy="41" r="3.6"/>
   <path d="M158.5 26 C166 29 168 36 165 42 C162 37 158 35 154 39 C156 31 158.5 28 158.5 26 Z"/>
-  <path d="M152 108 H165" stroke-width="1.2" opacity=".8"/>
-  <path d="M152 118 H165" stroke-width="1.2" opacity=".8"/>
+  <path d="M152 108 H165" stroke-width="1.7" opacity=".8"/>
+  <path d="M152 118 H165" stroke-width="1.7" opacity=".8"/>
 
   <path d="M729 100 V280"/><path d="M754 100 V280"/>
   <path d="M723 132 H760"/><path d="M725 142 H758"/>
@@ -62,17 +62,17 @@
   <path d="M741.5 66 L758 100 H725 Z"/>
   <path d="M741.5 66 V46"/><circle cx="741.5" cy="41" r="3.6"/>
   <path d="M741.5 26 C749 29 751 36 748 42 C745 37 741.5 35 737.5 39 C739.5 31 741.5 28 741.5 26 Z"/>
-  <path d="M735 108 H748" stroke-width="1.2" opacity=".8"/>
-  <path d="M735 118 H748" stroke-width="1.2" opacity=".8"/>
+  <path d="M735 108 H748" stroke-width="1.7" opacity=".8"/>
+  <path d="M735 118 H748" stroke-width="1.7" opacity=".8"/>
 
   <!-- uzak silÃ¼et -->
-  <path d="M20 288 V262 q15 -11 30 0 v26" stroke-width="1.2" opacity=".7"/>
-  <path d="M58 288 V250 q17 -13 34 0 v38" stroke-width="1.2" opacity=".7"/>
-  <path d="M808 288 V254 q16 -12 32 0 v34" stroke-width="1.2" opacity=".7"/>
-  <path d="M848 288 V266 q14 -10 28 0 v22" stroke-width="1.2" opacity=".7"/>
+  <path d="M20 288 V262 q15 -11 30 0 v26" stroke-width="1.7" opacity=".7"/>
+  <path d="M58 288 V250 q17 -13 34 0 v38" stroke-width="1.7" opacity=".7"/>
+  <path d="M808 288 V254 q16 -12 32 0 v34" stroke-width="1.7" opacity=".7"/>
+  <path d="M848 288 V266 q14 -10 28 0 v22" stroke-width="1.7" opacity=".7"/>
 
   <!-- servi -->
-  <path d="M108 288 C108 254 118 220 124 198 C130 220 140 254 140 288" stroke-width="1.3" opacity=".8"/>
-  <path d="M762 288 C762 258 770 226 776 206 C782 226 790 258 790 288" stroke-width="1.3" opacity=".8"/>
+  <path d="M108 288 C108 254 118 220 124 198 C130 220 140 254 140 288" stroke-width="1.8" opacity=".8"/>
+  <path d="M762 288 C762 258 770 226 776 206 C782 226 790 258 790 288" stroke-width="1.8" opacity=".8"/>
 </svg>
 
