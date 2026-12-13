@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <rect width="160" height="160" fill="#f7f2e4"/>
+  <g fill="none" stroke="#1b4b7a" stroke-width="1.6" stroke-linecap="round">
+    <!-- köşe palmetleri -->
+    <g>
+      <path d="M0 0 C26 4 34 18 30 38 C18 34 6 26 0 14 Z" fill="#2b9e94" fill-opacity=".22"/>
+      <path d="M0 0 C18 8 26 20 26 36" />
+      <path d="M0 0 C8 18 20 26 36 26" />
+      <path d="M8 4 C14 12 14 20 10 26" stroke-width="1"/>
+    </g>
+    <g transform="translate(160,0) scale(-1,1)">
+      <path d="M0 0 C26 4 34 18 30 38 C18 34 6 26 0 14 Z" fill="#2b9e94" fill-opacity=".22"/>
+      <path d="M0 0 C18 8 26 20 26 36"/>
+      <path d="M0 0 C8 18 20 26 36 26"/>
+    </g>
+    <g transform="translate(0,160) scale(1,-1)">
+      <path d="M0 0 C26 4 34 18 30 38 C18 34 6 26 0 14 Z" fill="#2b9e94" fill-opacity=".22"/>
+      <path d="M0 0 C18 8 26 20 26 36"/>
+      <path d="M0 0 C8 18 20 26 36 26"/>
+    </g>
+    <g transform="translate(160,160) scale(-1,-1)">
+      <path d="M0 0 C26 4 34 18 30 38 C18 34 6 26 0 14 Z" fill="#2b9e94" fill-opacity=".22"/>
+      <path d="M0 0 C18 8 26 20 26 36"/>
+      <path d="M0 0 C8 18 20 26 36 26"/>
+    </g>
+
+    <!-- merkez gül -->
+    <circle cx="80" cy="80" r="15"/>
+    <path d="M80 65 C90 70 90 90 80 95 C70 90 70 70 80 65 Z" fill="#c0453a" fill-opacity=".2"/>
+    <path d="M65 80 C70 90 90 90 95 80 C90 70 70 70 65 80 Z"/>
+    <circle cx="80" cy="80" r="4.5" fill="#c0453a" stroke="none"/>
+
+    <!-- laleler -->
+    <g transform="translate(80,30)">
+      <path d="M0 8 C-9 8 -14 2 -14 -6 C-8 -4 -5 0 -3 4 C-5 -4 -3 -10 0 -14 C3 -10 5 -4 3 4 C5 0 8 -4 14 -6 C14 2 9 8 0 8 Z" fill="#c0453a" fill-opacity=".28"/>
+      <path d="M0 8 V22"/>
+    </g>
+    <g transform="translate(80,152)">
+      <path d="M0 -8 C-9 -8 -14 -2 -14 6 C-8 4 -5 0 -3 -4 C-5 4 -3 10 0 14 C3 10 5 4 3 -4 C5 0 8 4 14 6 C14 -2 9 -8 0 -8 Z" fill="#c0453a" fill-opacity=".28"/>
+      <path d="M0 -8 V-22"/>
+    </g>
+
+    <!-- sarmaşık -->
+    <path d="M30 30 C46 40 52 54 52 66"/>
+    <path d="M130 30 C114 40 108 54 108 66"/>
+    <path d="M30 130 C46 120 52 106 52 94"/>
+    <path d="M130 130 C114 120 108 106 108 94"/>
+    <path d="M52 66 C46 72 38 72 34 66" stroke-width="1"/>
+    <path d="M108 66 C114 72 122 72 126 66" stroke-width="1"/>
+    <path d="M52 94 C46 88 38 88 34 94" stroke-width="1"/>
+    <path d="M108 94 C114 88 122 88 126 94" stroke-width="1"/>
+
+    <!-- ince altın kontur -->
+    <g stroke="#c9a24a" stroke-width=".8" opacity=".85">
+      <path d="M0 0 H160 V160 H0 Z"/>
+    </g>
+  </g>
+</svg>

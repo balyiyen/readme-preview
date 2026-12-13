@@ -1,0 +1,69 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" fill="none"
+     stroke="#c9a24a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- zemin -->
+  <path d="M22 288 H878"/>
+  <path d="M182 278 H718" stroke-width="1.2"/>
+  <path d="M170 284 H730" stroke-width="1.2"/>
+
+  <!-- ana gÃ¶vde -->
+  <path d="M318 196 H582"/>
+  <path d="M334 196 V278"/><path d="M566 196 V278"/>
+  <path d="M334 278 H566"/>
+
+  <!-- ana kubbe -->
+  <path d="M318 196 C320 118 370 78 450 72 C530 78 580 118 582 196 Z"/>
+  <!-- kubbe tÄ±rtÄ±l/dilim Ã§izgileri -->
+  <path d="M368 190 C372 132 404 96 450 90" stroke-width="1.1"/>
+  <path d="M532 190 C528 132 496 96 450 90" stroke-width="1.1"/>
+  <path d="M410 193 C412 140 428 104 450 98" stroke-width="1"/>
+  <path d="M490 193 C488 140 472 104 450 98" stroke-width="1"/>
+  <path d="M318 182 H582" stroke-width="1.2"/>
+  <path d="M318 190 H582" stroke-width="1.2"/>
+
+  <!-- alem -->
+  <path d="M450 72 V46"/>
+  <circle cx="450" cy="41" r="3.4"/>
+  <path d="M450 30 C456 32 458 37 456 42 C454 38 450 37 447 40 C449 34 450 32 450 30 Z"/>
+
+  <!-- yan kubbecikler -->
+  <path d="M206 214 Q262 154 318 214"/>
+  <path d="M582 214 Q638 154 694 214"/>
+  <path d="M206 214 V240"/><path d="M318 214 V240"/>
+  <path d="M582 214 V240"/><path d="M694 214 V240"/>
+  <path d="M206 240 H318"/><path d="M582 240 H694"/>
+
+  <!-- revak kemerleri (ana gÃ¶vde) -->
+  <path d="M334 278 V246 a26 26 0 0 1 52 0 V278"/>
+  <path d="M386 278 V246 a26 26 0 0 1 52 0 V278"/>
+  <path d="M438 278 V246 a26 26 0 0 1 52 0 V278"/>
+  <path d="M490 278 V246 a26 26 0 0 1 52 0 V278"/>
+  <path d="M226 278 V252 a22 22 0 0 1 44 0 V278"/>
+  <path d="M630 278 V252 a22 22 0 0 1 44 0 V278"/>
+  <path d="M270 278 V252 a22 22 0 0 1 44 0 V278"/>
+  <path d="M586 278 V252 a22 22 0 0 1 44 0 V278"/>
+
+  <!-- minareler -->
+  <path d="M150 108 V278"/><path d="M164 108 V278"/>
+  <path d="M144 138 H170"/><path d="M146 144 H168"/>
+  <path d="M147 108 H167"/>
+  <path d="M157 88 L167 108 H147 Z"/>
+  <path d="M157 88 V70"/><circle cx="157" cy="66" r="3"/>
+  <path d="M157 56 C162 58 164 63 162 67 C160 64 157 63 155 65 C156 60 157 58 157 56 Z"/>
+  <path d="M736 108 V278"/><path d="M750 108 V278"/>
+  <path d="M730 138 H756"/><path d="M732 144 H754"/>
+  <path d="M733 108 H753"/>
+  <path d="M743 88 L753 108 H733 Z"/>
+  <path d="M743 88 V70"/><circle cx="743" cy="66" r="3"/>
+  <path d="M743 56 C748 58 750 63 748 67 C746 64 743 63 741 65 C742 60 743 58 743 56 Z"/>
+
+  <!-- uzak silÃ¼et -->
+  <path d="M22 288 V266 q14 -10 28 0 v22" stroke-width="1.1" opacity=".7"/>
+  <path d="M60 288 V254 q16 -12 32 0 v34" stroke-width="1.1" opacity=".7"/>
+  <path d="M806 288 V258 q15 -11 30 0 v30" stroke-width="1.1" opacity=".7"/>
+  <path d="M848 288 V268 q13 -9 26 0 v20" stroke-width="1.1" opacity=".7"/>
+
+  <!-- servi aÄŸaÃ§larÄ± -->
+  <path d="M112 288 C112 258 122 226 126 206 C130 226 140 258 140 288" stroke-width="1.2" opacity=".75"/>
+  <path d="M764 288 C764 262 772 232 776 214 C780 232 788 262 788 288" stroke-width="1.2" opacity=".75"/>
+</svg>
+

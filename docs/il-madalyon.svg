@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none"
+     stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 10 köşeli Selçuklu yıldızı (iki beşgen örgü) -->
+  <polygon points="200,30 361.7,147.4 299.9,337.5 100.1,337.5 38.3,147.4"/>
+  <polygon points="299.9,62.5 361.7,252.6 200,370 38.3,252.6 100.1,62.5"/>
+  <polygon points="200,72 322.9,161.6 275.9,308.4 124.1,308.4 77.1,161.6" stroke-width=".9" opacity=".55"/>
+
+  <!-- iç madalyon -->
+  <circle cx="200" cy="200" r="112"/>
+  <circle cx="200" cy="200" r="104" stroke-width=".8" opacity=".6"/>
+  <circle cx="200" cy="200" r="62"/>
+  <circle cx="200" cy="200" r="10" fill="currentColor" stroke="none"/>
+
+  <!-- arabesk kollar -->
+  <path d="M200 88 C228 110 228 138 200 158 C172 138 172 110 200 88 Z"/>
+  <path d="M200 312 C228 290 228 262 200 242 C172 262 172 290 200 312 Z"/>
+  <path d="M88 200 C110 172 138 172 158 200 C138 228 110 228 88 200 Z"/>
+  <path d="M312 200 C290 172 262 172 242 200 C262 228 290 228 312 200 Z"/>
+
+  <!-- ara yapraklar -->
+  <path d="M268 132 C288 140 292 158 284 174 C272 164 264 148 268 132 Z" opacity=".8"/>
+  <path d="M132 268 C112 260 108 242 116 226 C128 236 136 252 132 268 Z" opacity=".8"/>
+  <path d="M268 268 C288 260 292 242 284 226 C272 236 264 252 268 268 Z" opacity=".8"/>
+  <path d="M132 132 C112 140 108 158 116 174 C128 164 136 148 132 132 Z" opacity=".8"/>
+
+  <!-- nokta halkası -->
+  <g fill="currentColor" stroke="none" opacity=".8">
+    <circle cx="200" cy="123" r="2"/><circle cx="254" cy="138" r="2"/>
+    <circle cx="277" cy="200" r="2"/><circle cx="254" cy="262" r="2"/>
+    <circle cx="200" cy="277" r="2"/><circle cx="146" cy="262" r="2"/>
+    <circle cx="123" cy="200" r="2"/><circle cx="146" cy="138" r="2"/>
+  </g>
+</svg>
