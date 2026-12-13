@@ -102,6 +102,37 @@
        border-radius:50% 50% 0 0/78% 78% 0 0;opacity:.35}
   .theme[data-theme=h5] h1{letter-spacing:.16em;text-transform:uppercase;font-size:1.6em}
 
+  /* ---------- I ailesi: klasik ---------- */
+  .theme .art{color:var(--accent2);margin:0 auto 10px;max-width:340px}
+  .theme .art svg{width:100%;height:auto;display:block}
+
+  .theme[data-theme=i1]{border-radius:4px;box-shadow:inset 0 0 0 1px #c9ad6a, inset 0 0 0 7px #fdf9f0, inset 0 0 0 8px #dcc9a2}
+  .theme[data-theme=i1] h1{letter-spacing:.06em}
+  .theme[data-theme=i1] h2{justify-content:center}
+  .theme[data-theme=i1] h2::after{display:none}
+
+  .theme[data-theme=i2] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%2317477e' stroke-opacity='.13'%3E%3Ccircle cx='22' cy='22' r='3'/%3E%3Cpath d='M22 8 q5 7 0 11 q-5 -4 0 -11'/%3E%3Cpath d='M36 22 q-7 5 -11 0 q4 -5 11 0'/%3E%3Cpath d='M22 36 q-5 -7 0 -11 q5 4 0 11'/%3E%3Cpath d='M8 22 q7 -5 11 0 q-4 5 -11 0'/%3E%3C/g%3E%3C/svg%3E");border-bottom:4px double var(--accent)}
+  .theme[data-theme=i2] .orn{color:var(--accent2);letter-spacing:12px}
+  .theme[data-theme=i2] .feat{border-color:#c9b48c}
+
+  .theme[data-theme=i3] .hero{background:linear-gradient(180deg,#08152b 0%,#122a40 60%,#1c3b50 100%);border-bottom:3px solid var(--accent2);padding-bottom:22px}
+  .theme[data-theme=i3] .hero h1{color:#f0d9a7}
+  .theme[data-theme=i3] .hero .tagline{color:#cfd8e0}
+  .theme[data-theme=i3] .art{color:#dfe6ec;max-width:420px}
+  .theme[data-theme=i3] .orn{display:none}
+
+  .theme[data-theme=i4]{border-radius:2px;box-shadow:inset 0 0 0 1px #c9ad6a, inset 0 0 0 7px #fbf6e9, inset 0 0 0 8px #d8c49a}
+  .theme[data-theme=i4] .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1.1' fill='%238b6b2f' fill-opacity='.18'/%3E%3C/svg%3E")}
+  .theme[data-theme=i4] h2{justify-content:center}
+  .theme[data-theme=i4] h2::after{display:none}
+  .theme[data-theme=i4] .sign{background:transparent}
+
+  .theme[data-theme=i5]{border-radius:0;border:3px double var(--accent2)}
+  .theme[data-theme=i5] .hero{padding-top:24px}
+  .theme[data-theme=i5] h1{letter-spacing:.12em;text-transform:uppercase;font-size:1.5em}
+  .theme[data-theme=i5] .feat{border-radius:0;border-left:3px solid var(--accent2)}
+  .theme[data-theme=i5] .art{max-width:170px;margin-bottom:2px}
+
   /* ---------- overview ---------- */
   .ovgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:4px}
   @media(max-width:900px){.ovgrid{grid-template-columns:1fr}}
@@ -157,6 +188,63 @@ const C = {
   ],
   steps: ["Dosyaları seç veya sürükle-bırak", "Kağıt boyutu, konum, ölçek ve döndürme ayarla", "<b>💾 PDF indir</b> veya <b>🖨️ Yazdır</b>"],
   chips: ["🗂️ PDF · JPG · PNG · WebP", "📐 A4–A6 · Letter · Legal · etiket", "↩️ 0/90/180/270°", "🌍 TR / EN", "🖱️ Sürükle-bırak"]
+};
+
+/* ---- klasik çizimler (dekoratif, metin içermez) ---- */
+const ART = {
+  tugra: `<svg viewBox="0 0 300 118" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M64 20 v68 q0 12 12 12 h30"/>
+    <path d="M96 18 v70 q0 8 8 8 h18"/>
+    <path d="M126 24 v64 q0 10 10 10 h24"/>
+    <path d="M156 16 v60 q0 13 13 13 h42 q9 0 9-9 v-16"/>
+    <path d="M202 22 q15 10 15 26 q0 14-15 19"/>
+    <path d="M42 96 q-18-6-18-24 q0-17 18-21 q13-3 22 6"/>
+    <path d="M50 110 h92"/>
+    <path d="M176 110 q24 0 32-13 q7-12 24-12"/>
+    <circle cx="232" cy="20" r="3.4" fill="currentColor" stroke="none"/>
+  </svg>`,
+  lale: `<svg viewBox="0 0 300 96" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+    <g transform="translate(70 12) scale(1.15)">
+      <path d="M0 6 c-13 0-21-10-21-23 c8 2 13 8 15 13 c-3-9 0-17 6-23 c6 6 9 14 6 23 c2-5 7-11 15-13 c0 13-8 23-21 23 z"/>
+      <path d="M0 6 v26"/><path d="M0 22 q-11-3-15-12"/><path d="M0 30 q11-3 15-12"/>
+    </g>
+    <g transform="translate(150 30) scale(.75)" opacity=".75">
+      <path d="M0 6 c-13 0-21-10-21-23 c8 2 13 8 15 13 c-3-9 0-17 6-23 c6 6 9 14 6 23 c2-5 7-11 15-13 c0 13-8 23-21 23 z"/>
+      <path d="M0 6 v26"/><path d="M0 22 q-11-3-15-12"/><path d="M0 30 q11-3 15-12"/>
+    </g>
+    <g transform="translate(230 12) scale(1.15)">
+      <path d="M0 6 c-13 0-21-10-21-23 c8 2 13 8 15 13 c-3-9 0-17 6-23 c6 6 9 14 6 23 c2-5 7-11 15-13 c0 13-8 23-21 23 z"/>
+      <path d="M0 6 v26"/><path d="M0 22 q-11-3-15-12"/><path d="M0 30 q11-3 15-12"/>
+    </g>
+  </svg>`,
+  cami: `<svg viewBox="0 0 340 118" fill="currentColor" aria-hidden="true">
+    <path d="M170 10 q30 14 30 38 h-60 q0-24 30-38 z"/>
+    <rect x="140" y="46" width="60" height="38"/>
+    <path d="M140 84 h60 v6 h-60 z" opacity=".55"/>
+    <path d="M114 34 q19 10 19 26 h-38 q0-16 19-26 z"/>
+    <rect x="104" y="58" width="30" height="26"/>
+    <path d="M226 34 q19 10 19 26 h-38 q0-16 19-26 z"/>
+    <rect x="206" y="58" width="30" height="26"/>
+    <path d="M94 30 l5 9 h-10 z"/><rect x="91.5" y="39" width="5" height="45"/>
+    <path d="M246 30 l5 9 h-10 z"/><rect x="243.5" y="39" width="5" height="45"/>
+    <rect x="58" y="84" width="224" height="6"/>
+    <path d="M166 62 q0-8 4-12 q4 4 4 12 v22 h-8 z" fill="#000" opacity=".18"/>
+  </svg>`,
+  tezhip: `<svg viewBox="0 0 320 44" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+    <path d="M8 22 H112" /><path d="M208 22 H312"/>
+    <path d="M112 22 q16-9 30-9"/><path d="M112 22 q16 9 30 9"/>
+    <path d="M208 22 q-16-9-30-9"/><path d="M208 22 q-16 9-30 9"/>
+    <circle cx="160" cy="22" r="11"/><circle cx="160" cy="22" r="6"/>
+    <circle cx="160" cy="22" r="2.2" fill="currentColor" stroke="none"/>
+    <path d="M142 22 q0-8 6-11"/><path d="M178 22 q0 8-6 11"/>
+    <circle cx="20" cy="22" r="2.4" fill="currentColor" stroke="none"/>
+    <circle cx="300" cy="22" r="2.4" fill="currentColor" stroke="none"/>
+  </svg>`,
+  kufi: `<svg viewBox="0 0 220 96" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" aria-hidden="true">
+    <path d="M14 82 V22 H56 V44 H34 V60 H56 V82 H92"/>
+    <path d="M206 14 V74 H164 V52 H186 V36 H164 V14 H128"/>
+    <path d="M92 30 H128 V66 H92 Z" opacity=".55"/>
+  </svg>`
 };
 
 const THEMES = [
@@ -226,7 +314,42 @@ const THEMES = [
           soft:"#f2f7f4", card:"#ffffff", heroBg:"#ffffff",
           head:"'Segoe UI',system-ui,sans-serif", code:"#eef4f0",
           ava:"linear-gradient(135deg,#1f5c45,#8fb3a3)"},
-    orn:"", note:"Kubbe kemeri · çizgi minimal" }
+    orn:"", note:"Kubbe kemeri · çizgi minimal" },
+
+  { id:"i1", family:"I", label:"I1 · Tuğra",
+    vars:{bg:"#fdfaf2", fg:"#2a2419", line:"#ddcfae", accent:"#1d3f6e", accent2:"#b08a3e",
+          soft:"#f6efdd", card:"#fffdf6", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#f0e8d4",
+          ava:"linear-gradient(135deg,#1d3f6e,#b08a3e)"},
+    art:ART.tugra, orn:"", note:"Tuğra esintisi · altın çerçeve" },
+
+  { id:"i2", family:"I", label:"I2 · Lale",
+    vars:{bg:"#fffdf7", fg:"#23303c", line:"#cfdae4", accent:"#17477e", accent2:"#b3452f",
+          soft:"#f4f7fa", card:"#ffffff", heroBg:"#fffdf7",
+          head:"Georgia,'Times New Roman',serif", code:"#eef3f8",
+          ava:"linear-gradient(135deg,#17477e,#b3452f)"},
+    art:ART.lale, orn:"", note:"Lale motifi · klasik çini" },
+
+  { id:"i3", family:"I", label:"I3 · Cami silüeti",
+    vars:{bg:"#fbfaf6", fg:"#1d2530", line:"#d8d2c4", accent:"#16324f", accent2:"#c8a24a",
+          soft:"#f2f0e8", card:"#ffffff", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#efece1",
+          ava:"linear-gradient(135deg,#16324f,#c8a24a)"},
+    art:ART.cami, orn:"", note:"Cami silüeti · gece manzarası" },
+
+  { id:"i4", family:"I", label:"I4 · Tezhip sayfa",
+    vars:{bg:"#fdf9ef", fg:"#2b2418", line:"#d9c69c", accent:"#6b4f1d", accent2:"#b08a3e",
+          soft:"#f6eeda", card:"#fffdf6", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#f2e9d3",
+          ava:"linear-gradient(135deg,#6b4f1d,#b08a3e)"},
+    art:ART.tezhip, orn:"", note:"Tezhip sayfa · altın varak" },
+
+  { id:"i5", family:"I", label:"I5 · Kufi levha",
+    vars:{bg:"#fffef9", fg:"#20242a", line:"#cfc6b0", accent:"#2a2f36", accent2:"#96742e",
+          soft:"#f5f1e6", card:"#ffffff", heroBg:"transparent",
+          head:"Georgia,'Times New Roman',serif", code:"#f1ece0",
+          ava:"linear-gradient(135deg,#2a2f36,#96742e)"},
+    art:ART.kufi, orn:"", note:"Kufi levha · geometrik hat" }
 ];
 
 const ns = "http://www.w3.org/2000/svg";
@@ -249,6 +372,7 @@ function sectionHTML(t){
   ${t.band ? '<div class="band"></div>' : ''}
   <div class="tag">${t.label}</div>
   <div class="hero">
+    ${t.art ? `<div class="art">${t.art}</div>` : ''}
     ${t.orn ? `<div class="orn">${t.orn}</div>` : ''}
     <h1>${C.name}</h1>
     <p class="tagline">${C.tagline}</p>
