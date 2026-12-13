@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 yön — hangisi?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#e8e6e1;color:#221f1a;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{padding:22px 16px 10px;text-align:center}
+  header h1{margin:0 0 4px;font-size:19px;letter-spacing:.01em}
+  header p{margin:0;font-size:13px;color:#5d564b}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1000px;margin:16px auto 50px;padding:0 14px}
+  .tile{background:#fff;border:1px solid #cfc9bd;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .stage{height:210px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px}
+  .cap{display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-top:1px solid #e4dfd5;background:#faf8f3}
+  .cap b{font-size:12px;color:#8a5b1b;background:#f3e7c9;border:1px solid #e2cf9e;border-radius:5px;padding:1px 6px}
+  .cap span{font-size:12.5px;color:#4d463c}
+  h2.t{font-family:"Amiri",Georgia,serif;margin:0;font-size:26px;line-height:1.15;font-weight:700}
+  .sub{font-size:11.5px;margin:7px 0 0;opacity:.85}
+  .orn{letter-spacing:8px;font-size:11px;margin-bottom:6px}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;opacity:.8}
+
+  /* 1 yesil-altin kubbe */
+  .t1{background:radial-gradient(circle at 50% 118%, #12543f 0%, #0a3226 55%, #061c15 100%)}
+  .t1 .stage::before{content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-opacity='.28'%3E%3Cpath d='M32 4 L56 28 L32 52 L8 28 Z'/%3E%3Cpath d='M32 14 L46 28 L32 42 L18 28 Z'/%3E%3C/g%3E%3C/svg%3E")}
+  .t1 .arch{position:relative;border:1px solid rgba(200,162,74,.65);border-radius:110px 110px 4px 4px;padding:26px 26px 18px;
+    background:rgba(4,20,15,.55)}
+  .t1 h2.t{color:#f2e3bb}
+  .t1 .sub{color:#d6e6dd}
+  .t1 .orn{color:#c8a24a}
+
+  /* 2 bordo saray */
+  .t2{background:linear-gradient(160deg,#2c0d13,#1b0709)}
+  .t2 .frame{position:relative;border:2px solid #b08c3e;padding:22px 24px;box-shadow:inset 0 0 0 5px #24090e, inset 0 0 0 6px rgba(200,162,74,.55)}
+  .t2 h2.t{color:#f0d79a;font-size:27px}
+  .t2 .sub{color:#e8dcc0}
+  .t2 .orn{color:#c9a24a}
+
+  /* 3 siyah-altin gece */
+  .t3{background:#0a0a0a}
+  .t3 .stage::before{content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23c8a24a' fill-opacity='.22'%3E%3Ccircle cx='12' cy='10' r='.9'/%3E%3Ccircle cx='36' cy='26' r='.8'/%3E%3Ccircle cx='22' cy='40' r='.7'/%3E%3C/g%3E%3C/svg%3E")}
+  .t3 .archline{position:relative;border-top:1px solid #c8a24a;border-bottom:1px solid #c8a24a;padding:24px 20px}
+  .t3 h2.t{color:#e9cf94}
+  .t3 .sub{color:#cfc6b3}
+  .t3 .orn{color:#c8a24a}
+
+  /* 4 hat levhasi */
+  .t4{background:#fdfaf0}
+  .t4 .frame{border:1px solid #c2a978;padding:20px 26px;box-shadow:inset 0 0 0 6px #fdfaf0, inset 0 0 0 7px rgba(168,131,47,.5)}
+  .t4 h2.t{font-family:"Aref Ruqaa","Amiri",serif;color:#241f15;font-size:33px}
+  .t4 .rule{width:80px;border-top:1px solid #a8832f;margin:8px auto 0}
+  .t4 .sub{color:#5b4a2c}
+
+  /* 5 cini patlamasi */
+  .t5 .stage{padding:0}
+  .t5 .bgimg{position:absolute;inset:0;background:url("docs/iznik-banner.jpg") center/cover}
+  .t5 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,40,.55),rgba(10,20,30,.8))}
+  .t5 .in{position:relative;padding:20px}
+  .t5 h2.t{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .t5 .sub{color:#eaf3f6}
+  .t5 .orn{color:#f4d98a}
+
+  /* 6 minyatur */
+  .t6 .stage{padding:0}
+  .t6 .bgimg{position:absolute;inset:0;background:url("docs/elyazmasi.jpg") center 18%/cover;filter:saturate(1.05)}
+  .t6 .plate{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(251,244,226,.94);
+    border:1px solid #a8832f;padding:9px 12px;text-align:center}
+  .t6 h2.t{color:#6d2116;font-size:21px}
+  .t6 .sub{color:#4a3b22;margin-top:3px}
+
+  /* 7 kubbe ici */
+  .t7 .stage{padding:0}
+  .t7 .bgimg{position:absolute;inset:0;background:url("docs/saray.jpg") center 30%/cover}
+  .t7 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75))}
+  .t7 .in{position:relative}
+  .t7 h2.t{color:#f6e2b4;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+  .t7 .sub{color:#efe7d4}
+
+  /* 8 kufi blok */
+  .t8{background:#fffef8}
+  .t8 .stage::before,.t8 .stage::after{content:"";position:absolute;top:12px;bottom:12px;width:34px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='none' stroke='%232a2f36' stroke-opacity='.55' stroke-width='3'%3E%3Cpath d='M4 30 V4 H30'/%3E%3C/g%3E%3C/svg%3E")}
+  .t8 .stage::before{left:12px} .t8 .stage::after{right:12px;transform:scaleX(-1)}
+  .t8 h2.t{font-family:"Amiri",serif;letter-spacing:.12em;text-transform:uppercase;color:#22262b;font-size:19px}
+  .t8 .sub{color:#54595f}
+
+  /* 9 tezhip varak */
+  .t9{background:#fbf3df}
+  .t9 .frame{position:relative;border:1px solid #b08c3e;padding:22px 24px;background:
+    radial-gradient(at 0% 0%, rgba(176,140,62,.22), transparent 40%),
+    radial-gradient(at 100% 100%, rgba(27,75,122,.16), transparent 40%)}
+  .t9 .frame::before,.t9 .frame::after{content:"❁";position:absolute;font-size:13px;color:#8a6a2a}
+  .t9 .frame::before{top:4px;left:6px} .t9 .frame::after{bottom:2px;right:6px}
+  .t9 h2.t{color:#6b4f1d;font-size:26px}
+  .t9 .sub{color:#5a4620}
+
+  /* 10 selcuklu yildizi */
+  .t10{background:linear-gradient(150deg,#0f6b6b,#0a4f52)}
+  .t10 .stage::before{content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.14'%3E%3Cpath d='M35 4 L41 22 L59 15 L46 29 L64 35 L46 41 L59 55 L41 48 L35 66 L29 48 L11 55 L24 41 L6 35 L24 29 L11 15 L29 22 Z'/%3E%3C/g%3E%3C/svg%3E")}
+  .t10 .in{position:relative}
+  .t10 h2.t{color:#fff;letter-spacing:.03em}
+  .t10 .sub{color:#d8efef}
+  .t10 .orn{color:#f0d79a;letter-spacing:6px}
+
+  /* 11 deri cilt */
+  .t11{background:
+    radial-gradient(at 30% 20%, rgba(255,255,255,.06), transparent 60%),
+    repeating-linear-gradient(115deg,#3a2318 0 3px,#351f15 3px 7px)}
+  .t11 .frame{border:2px solid #c9a24a;padding:22px 24px;box-shadow:inset 0 0 0 4px #2a1a11, inset 0 0 0 5px rgba(201,162,74,.6)}
+  .t11 h2.t{color:#e8c877;text-shadow:0 1px 0 #6b4a20}
+  .t11 .sub{color:#dcc9a4}
+  .t11 .orn{color:#c9a24a}
+
+  /* 12 mermer-altin */
+  .t12{background:
+    radial-gradient(at 20% 10%, #ffffff 0%, rgba(255,255,255,0) 45%),
+    radial-gradient(at 80% 90%, #d9d2c4 0%, rgba(217,210,196,0) 55%),
+    linear-gradient(135deg,#f4f1ea,#e3ddd0 60%,#efe9dd)}
+  .t12 .frame{border-top:2px solid #a8832f;border-bottom:2px solid #a8832f;padding:20px}
+  .t12 h2.t{color:#2a2a26;font-size:27px}
+  .t12 .sub{color:#4e4b42}
+
+  @media(max-width:700px){
+    .grid{grid-template-columns:1fr}
+    .stage{height:180px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>12 yön · hangisi sana "Osmanlı/İslam" dedirtiyor?</h1>
+  <p>Numarayı söyle (birden fazla olabilir) — o yönü tam README'ye açarım. Hepsi baski-duzenleyici içeriğiyle.</p>
+</header>
+
+<div class="grid">
+
+  <div class="tile t1">
+    <div class="stage"><div class="arch">
+      <div class="orn">❖ ✦ ❖</div>
+      <h2 class="t">Baskı Düzenleyici</h2>
+      <p class="sub">Kağıda yerleştir · yazdır</p>
+    </div></div>
+    <div class="cap"><b>1</b><span>Zümrüt-altın kubbe · kemer formu, yıldız desen</span></div>
+  </div>
+
+  <div class="tile t2">
+    <div class="stage"><div class="frame">
+      <div class="orn">❖ ✦ ❖</div>
+      <h2 class="t">Baskı Düzenleyici</h2>
+      <p class="sub">Kağıda yerleştir · yazdır</p>
+    </div></div>
+    <div class="cap"><b>2</b><span>Bordo saray · çift altın çerçeve</span></div>
+  </div>
+
+  <div class="tile t3">
+    <div class="stage"><div class="archline">
+      <div class="orn">☾ ✦ ☾</div>
+      <h2 class="t">Baskı Düzenleyici</h2>
+      <p class="sub">Kağıda yerleştir · yazdır</p>
+    </div></div>
+    <div class="cap"><b>3</b><span>Siyah-altın gece · ince altın çizgiler</span></div>
+  </div>
+
+  <div class="tile t4">
+    <div class="stage"><div class="frame">
+      <h2 class="t">Baskı Düzenleyici</h2>
+      <div class="rule"></div>
+      <p class="sub">Kağıda yerleştir · yazdır</p>
+    </div></div>
+    <div class="cap"><b>4</b><span>Krem hat levhası · hat fontu, mühür</span></div>
+  </div>
+
+  <div class="tile t5">
+    <div class="stage">
+      <div class="bgimg"></div><div class="veil"></div>
+      <div class="in">
+        <div class="orn">❖ ✦ ❖</div>
+        <h2 class="t">Baskı Düzenleyici</h2>
+        <p class="sub">Kağıda yerleştir · yazdır</p>
+      </div>
+    </div>
+    <div class="cap"><b>5</b><span>Çini patlaması · tüm zemin Bursa çinisi</span></div>
+  </div>
+
+  <div class="tile t6">
+    <div class="stage">
+      <div class="bgimg"></div>
+      <div class="plate">
+        <h2 class="t">Baskı Düzenleyici</h2>
+        <p class="sub">Kağıda yerleştir · yazdır</p>
+      </div>
+    </div>
+    <div class="cap"><b>6</b><span>Minyatür · gerçek el yazması görseli + krem plaka</span></div>
+  </div>
+
+  <div class="tile t7">
+    <div class="stage">
+      <div class="bgimg"></div><div class="veil"></div>
+      <div class="in">
+        <h2 class="t">Baskı Düzenleyici</h2>
+        <p class="sub">Kağıda yerleştir · yazdır</p>
+      </div>
+    </div>
+    <div class="cap"><b>7</b><span>Kubbe içi · Topkapı fotoğrafı tam zemin</span></div>
+  </div>
+
+  <div class="tile t8">
+    <div class="stage">
+      <div>
+        <h2 class="t">Baskı Düzenleyici</h2>
+        <p class="sub">Kağıda yerleştir · yazdır</p>
+      </div>
+    </div>
+    <div class="cap"><b>8</b><span>Kufi blok · geometrik hat çerçeve</span></div>
+  </div>
+
+  <div class="tile t9">
+    <div class="stage"><div class="frame">
+      <div class="orn">❁ ✦ ❁</div>
+      <h2 class="t">Baskı Düzenleyici</h2>
+      <p class="sub">Kağıda yerleştir · yazdır</p>
+    </div></div>
+    <div class="cap"><b>9</b><span>Tezhip varak · altın varak köşeler</span></div>
+  </div>
+
+  <div class="tile t10">
+    <div class="stage"><div class="in">
+      <div class="orn">✦ ✦ ✦</div>
+      <h2 class="t">Baskı Düzenleyici</h2>
+      <p class="sub">Kağıda yerleştir · yazdır</p>
+    </div></div>
+    <div class="cap"><b>10</b><span>Selçuklu yıldızı · turkuaz + 10 köşeli yıldız</span></div>
+  </div>
+
+  <div class="tile t11">
+    <div class="stage"><div class="frame">
+      <div class="orn">❦ ✦ ❦</div>
+      <h2 class="t">Baskı Düzenleyici</h2>
+      <p class="sub">Kağıda yerleştir · yazdır</p>
+    </div></div>
+    <div class="cap"><b>11</b><span>Deri cilt · altın baskılı kitap kapağı</span></div>
+  </div>
+
+  <div class="tile t12">
+    <div class="stage"><div class="frame">
+      <h2 class="t">Baskı Düzenleyici</h2>
+      <p class="sub">Kağıda yerleştir · yazdır</p>
+    </div></div>
+    <div class="cap"><b>12</b><span>Mermer-altın · sade ama ağır</span></div>
+  </div>
+
+</div>
+</body>
+</html>
