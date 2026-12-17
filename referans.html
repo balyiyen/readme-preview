@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referans Panosu — balyiyen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#14130f;color:#efe8d8;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  header{padding:26px 18px 16px;text-align:center;border-bottom:1px solid #332f26;
+         background:radial-gradient(120% 100% at 50% 0%, #221f18 0%, #14130f 70%)}
+  header h1{font-family:"Amiri",Georgia,serif;font-weight:700;font-size:clamp(22px,4.6vw,34px);margin:0 0 8px;letter-spacing:.02em}
+  header p{margin:0 auto;max-width:40em;font-size:13.8px;color:#b8af9c}
+  .wrap{max-width:1080px;margin:0 auto;padding:16px 12px 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}
+  .card{background:#1c1a15;border:1px solid #332f26;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .card .pic{position:relative;background:#0d0c0a;height:236px;display:flex;align-items:center;justify-content:center;
+             cursor:zoom-in;overflow:hidden}
+  .card .pic img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .card .num{position:absolute;top:7px;left:7px;background:#efe8d8;color:#14130f;font-weight:800;
+             font-size:11.5px;padding:2px 7px;border-radius:3px;letter-spacing:.05em}
+  .card .meta{padding:9px 11px 11px}
+  .card b{display:block;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;margin-bottom:1px}
+  .card span{display:block;font-size:12.2px;color:#a89f8c}
+  .card .chips{display:flex;gap:6px;margin-top:7px;align-items:center;min-height:15px}
+  .sw{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
+  .card .chips em{font-style:normal;font-size:10.5px;color:#7f7869}
+  .note{max-width:44em;margin:20px auto 0;border:1px solid #332f26;border-radius:6px;padding:12px 15px;
+        font-size:13.2px;color:#c9c0ad;background:#1a1813}
+  .note b{color:#efe8d8}
+  .foot{margin-top:24px;text-align:center;font-size:11.6px;color:#7d7666}
+  .foot a{color:#c8b48a;text-decoration:none}
+  #zoom{position:fixed;inset:0;background:rgba(8,7,5,.96);display:none;align-items:center;justify-content:center;
+        z-index:50;padding:10px}
+  #zoom.on{display:flex}
+  #zoom img{max-width:100%;max-height:100%;object-fit:contain}
+  #zoom button{position:absolute;top:12px;right:12px;background:#efe8d8;color:#14130f;border:0;border-radius:4px;
+               font:inherit;font-weight:700;padding:7px 12px;cursor:pointer}
+  @media(max-width:620px){
+    .grid{grid-template-columns:1fr;gap:11px}
+    .card{flex-direction:row}
+    .card .pic{height:132px;width:132px;flex:0 0 132px}
+    .card .meta{padding:8px 10px;flex:1;display:flex;flex-direction:column;justify-content:center}
+    .card b{font-size:15px}
+    .card span{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Referans Panosu</h1>
+  <p>Hepsi gerçek müze eseri — benim çizimim değil. Renk, yazı, süs yoğunluğu ve genel hisse bak;
+     beğendiğin <b>R numaralarını</b> söyle. Onların ortak noktasını çıkarıp README'yi o dile kuracağım.</p>
+</header>
+
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+
+  <div class="note">
+    <b>Nasıl seçmeli:</b> tek tek değil, <b>2–4 numara</b> seç — ortak payda daha net çıkar. Mesela
+    "R3 ve R9" dersen: altın tezhip + tuğra. "Hiçbiri" de geçerli cevap, o zaman nerede eksik kaldığını sorarım.
+  </div>
+
+  <div class="foot">
+    Görseller: The Metropolitan Museum of Art (açık erişim, kamu malı) ve Wikimedia Commons ·
+    <a href="https://github.com/balyiyen">balyiyen</a>
+  </div>
+</div>
+
+<div id="zoom"><button onclick="document.getElementById('zoom').classList.remove('on')">Kapat ✕</button><img id="zoomimg" alt=""></div>
+
+<script>
+const ITEMS = [
+  { src:"docs/ref/met-hat-1.jpg",  title:"Hat levhası",           desc:"Celî sülüs, mürekkep ve altın — 1664",        meta:"MET" },
+  { src:"docs/ref/met-hat-3.jpg",  title:"Hat, süslü zemin",      desc:"Nesih/sülüs sayfa, tezhipli kenar — 19. yy",   meta:"MET" },
+  { src:"docs/ref/met-tezhip-1.jpg", title:"Tezhip: vazo",        desc:"Altın süsleme, lacivert zemin — 17. yy",       meta:"MET" },
+  { src:"docs/ref/met-tezhip-3.jpg", title:"Tezhipli serlevha",   desc:"Mushaf/divan açılış sayfası — 15. yy",         meta:"MET" },
+  { src:"docs/ref/met-cilt-1.jpg", title:"Lake cilt kapağı",      desc:"Boyalı lake, çiçekli kompozisyon — 19. yy",    meta:"MET" },
+  { src:"docs/ref/cilt-1.jpg",     title:"Deri cilt kapağı",      desc:"Altın şemse, zencirek, orta madalyon",         meta:"Walters" },
+  { src:"docs/iznik-banner.jpg",   title:"İznik çini pano",       desc:"Mavi-beyaz kobalt, lale ve karanfil — 16. yy", meta:"MET" },
+  { src:"docs/ref/met-cini-2.jpg", title:"Çini karo",             desc:"Renkli sır, geometrik çiçek örgüsü — 17. yy",  meta:"MET" },
+  { src:"docs/ref/met-tugra-1.jpg", title:"Tuğra",                desc:"Kanuni Süleyman tuğrası, altın ve mürekkep",   meta:"MET" },
+  { src:"docs/ref/met-geo-1.jpg",  title:"Geometrik geçme panel", desc:"Yıldız örgü, oyma taş/ahşap — 15. yy",         meta:"MET" },
+  { src:"docs/ref/met-kufi-1.jpg", title:"Kufi dokuma",           desc:"İpek kumaş üzerine köşeli hat — 10. yy",       meta:"MET" },
+  { src:"docs/ref/minyatur-4.jpg", title:"Minyatür: meclis",      desc:"Musiki meclisi, figürlü tasvir — 18. yy",      meta:"Commons" },
+  { src:"docs/ref/iran-1.jpg",     title:"İran minyatürü",        desc:"Zal ve Simurg, mürekkep-suluboya — 16. yy",    meta:"Commons" }
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = ITEMS.map((it, i) => `
+  <div class="card">
+    <div class="pic" data-src="${it.src}">
+      <span class="num">R${i + 1}</span>
+      <img src="${it.src}" alt="${it.title}" loading="lazy" crossorigin="anonymous">
+    </div>
+    <div class="meta">
+      <b>${it.title}</b>
+      <span>${it.desc}</span>
+      <div class="chips" data-i="${i}"><em>${it.meta}</em></div>
+    </div>
+  </div>`).join('');
+
+function dominant(img, i) {
+  try {
+    const s = 44, c = document.createElement('canvas');
+    c.width = s; c.height = s;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(img, 0, 0, s, s);
+    const d = x.getImageData(0, 0, s, s).data;
+    const buckets = {};
+    for (let p = 0; p < d.length; p += 4) {
+      const r = d[p], g = d[p+1], b = d[p+2], a = d[p+3];
+      if (a < 200) continue;
+      const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+      if (mx > 245 && mn > 235) continue;      // beyaz zemin
+      const key = [Math.round(r/32), Math.round(g/32), Math.round(b/32)].join(',');
+      const o = buckets[key] || (buckets[key] = { n: 0, r: 0, g: 0, b: 0 });
+      o.n++; o.r += r; o.g += g; o.b += b;
+    }
+    const top = Object.values(buckets).sort((a, b) => b.n - a.n).slice(0, 3)
+      .map(o => `rgb(${Math.round(o.r/o.n)},${Math.round(o.g/o.n)},${Math.round(o.b/o.n)})`);
+    const box = document.querySelector(`.chips[data-i="${i}"]`);
+    if (box && top.length) {
+      box.innerHTML = top.map(c => `<i class="sw" style="background:${c}"></i>`).join('') +
+        `<em>${ITEMS[i].meta}</em>`;
+    }
+  } catch (e) { /* canvas okunamazsa renk çipleri atlanır */ }
+}
+
+document.querySelectorAll('.card img').forEach((img, i) => {
+  if (img.complete) dominant(img, i);
+  else img.addEventListener('load', () => dominant(img, i), { once: true });
+});
+
+grid.addEventListener('click', e => {
+  const pic = e.target.closest('.pic');
+  if (!pic) return;
+  document.getElementById('zoomimg').src = pic.dataset.src;
+  document.getElementById('zoom').classList.add('on');
+});
+document.getElementById('zoom').addEventListener('click', e => {
+  if (e.target.id === 'zoom') e.currentTarget.classList.remove('on');
+});
+</script>
+</body>
+</html>
